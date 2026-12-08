@@ -6,9 +6,9 @@
 
 :root {
   /* ---- Brand Palette ---- */
-  --red: #e01e26;
+  --red: #d91d25;
   --red-deep: #b3161c;
-  --red-light: rgba(224, 30, 38, 0.08);
+  --red-light: rgba(217, 29, 37, 0.08);
   --ember: #ff6a3d;
   --ember-deep: #d95228;
 
@@ -42,7 +42,7 @@
   --ember-glow: radial-gradient(
     circle,
     #ff6a3d 0%,
-    #e01e26 55%,
+    #d91d25 55%,
     transparent 72%
   );
   --ember-line: linear-gradient(
@@ -72,7 +72,7 @@
   /* ---- Typography ---- */
   --font-display:
     "Clash Display", "Syne", "Space Grotesk", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* ---- Fluid Type Scale ---- */
   --fs-display: clamp(3.2rem, 1.4rem + 7vw, 6.5rem);
@@ -130,7 +130,7 @@
   --sh-ember:
     0 8px 30px rgba(224, 30, 38, 0.22), 0 2px 8px rgba(224, 30, 38, 0.14);
   --sh-glow-red:
-    0 0 0 1px rgba(224, 30, 38, 0.15), 0 8px 32px rgba(224, 30, 38, 0.18);
+    0 1px 0 1px rgba(224, 30, 38, 0.15), 0 8px 32px rgba(224, 30, 38, 0.18);
 
   /* ---- Motion ---- */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -1210,7 +1210,7 @@ em {
   transition: color var(--dur-1) var(--ease);
 }
 .mega__promo-links a:hover {
-  color: var(--red);
+  color: var(--red-deep);
 }
 
 /* ============================================================
@@ -1229,24 +1229,29 @@ em {
 .nav__bulk-btn {
   font-size: var(--fs-xs);
   padding: 0.6em 1.2em;
-  background: var(--red);
-  color: #fff !important;
-  font-weight: 700;
-  box-shadow: 0 4px 14px rgba(224, 30, 38, 0.22);
+  font-weight: 600;
 }
-.nav__bulk-btn:hover {
-  background: var(--red-deep);
-  transform: translateY(-1px);
-  box-shadow: var(--sh-ember);
+.nav__partner-link {
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.28em;
+  transition: color var(--dur-1) var(--ease), text-decoration-color var(--dur-1) var(--ease);
 }
-
+.nav__partner-link:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
 @media (max-width: 1024px) {
   .nav__actions .nav__dealer-btn {
     display: none !important;
   }
 }
 @media (max-width: 1024px) {
-  .nav__actions .nav__bulk-btn {
+  .nav__actions .nav__bulk-btn,
+  .nav__actions .nav__partner-link {
     display: none !important;
   }
 }
@@ -1256,8 +1261,8 @@ em {
    ============================================================ */
 .nav__burger {
   display: none;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   position: relative;
   border-radius: var(--r-sm);
   background: var(--surface-2);
@@ -1284,13 +1289,13 @@ em {
     opacity var(--dur-1) var(--ease);
 }
 .nav__burger span:nth-child(1) {
-  top: 13px;
+  top: 15px;
 }
 .nav__burger span:nth-child(2) {
-  top: 19px;
+  top: 21px;
 }
 .nav__burger span:nth-child(3) {
-  top: 25px;
+  top: 27px;
 }
 .nav__burger.open span:nth-child(1) {
   transform: translateY(6px) rotate(45deg);
@@ -1530,7 +1535,7 @@ em {
   font-size: var(--fs-sm);
 }
 .footer__field input::placeholder {
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.72);
 }
 .footer__field input:focus-visible {
   outline: none;
@@ -1902,7 +1907,8 @@ em {
   outline: none;
   border-color: var(--red);
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(224, 30, 38, 0.12);
+  outline: 3px solid rgba(224, 30, 38, 0.2);
+  outline-offset: 2px;
 }
 
 .field input.invalid,
@@ -2774,7 +2780,7 @@ em {
 
 /* === components/product-collage.css === */
 /* ============================================================
-   MAURICE — Product showcase (infinite marquee)
+   MAURICE — Product showcase (manual horizontal scroll)
    See partials/product-collage.php. A seamlessly looping row of every
    product, shuffled, as compact illustrated cards. Pauses on hover/focus;
    respects prefers-reduced-motion. GPU-accelerated (transform only).
@@ -2789,18 +2795,14 @@ em {
 
 .showcase {
   position: relative;
-  overflow: hidden;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
 }
 
 .showcase__track {
   display: flex;
   width: max-content;
-  animation: showcase-scroll 170s linear infinite;
-  will-change: transform;
-}
-.showcase:hover .showcase__track,
-.showcase:focus-within .showcase__track {
-  animation-play-state: paused;
 }
 
 .showcase__set {
@@ -2810,13 +2812,8 @@ em {
   padding-inline: var(--s-5);
 }
 
-@keyframes showcase-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+.showcase__set + .showcase__set {
+  display: none;
 }
 
 .showcase__card {
@@ -2891,12 +2888,6 @@ em {
   }
   .showcase__frame {
     width: 60px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .showcase__track {
-    animation: none;
   }
 }
 
@@ -3254,9 +3245,7 @@ em {
   background: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: var(--r-xl);
-  box-shadow:
-    var(--sh-4),
-    0 0 60px rgba(224, 30, 38, 0.08);
+  box-shadow: var(--sh-4);
   overflow: hidden;
   display: flex;
   flex-direction: column;

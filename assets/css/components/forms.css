@@ -77,7 +77,8 @@
   outline: none;
   border-color: var(--red);
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(224, 30, 38, 0.12);
+  outline: 3px solid rgba(224, 30, 38, 0.2);
+  outline-offset: 2px;
 }
 
 .field input.invalid,

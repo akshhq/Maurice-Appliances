@@ -38,9 +38,7 @@
   background: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: var(--r-xl);
-  box-shadow:
-    var(--sh-4),
-    0 0 60px rgba(224, 30, 38, 0.08);
+  box-shadow: var(--sh-4);
   overflow: hidden;
   display: flex;
   flex-direction: column;

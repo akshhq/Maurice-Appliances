@@ -5,9 +5,9 @@
 
 :root {
   /* ---- Brand Palette ---- */
-  --red: #e01e26;
+  --red: #d91d25;
   --red-deep: #b3161c;
-  --red-light: rgba(224, 30, 38, 0.08);
+  --red-light: rgba(217, 29, 37, 0.08);
   --ember: #ff6a3d;
   --ember-deep: #d95228;
 
@@ -41,7 +41,7 @@
   --ember-glow: radial-gradient(
     circle,
     #ff6a3d 0%,
-    #e01e26 55%,
+    #d91d25 55%,
     transparent 72%
   );
   --ember-line: linear-gradient(
@@ -71,7 +71,7 @@
   /* ---- Typography ---- */
   --font-display:
     "Clash Display", "Syne", "Space Grotesk", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* ---- Fluid Type Scale ---- */
   --fs-display: clamp(3.2rem, 1.4rem + 7vw, 6.5rem);
@@ -129,7 +129,7 @@
   --sh-ember:
     0 8px 30px rgba(224, 30, 38, 0.22), 0 2px 8px rgba(224, 30, 38, 0.14);
   --sh-glow-red:
-    0 0 0 1px rgba(224, 30, 38, 0.15), 0 8px 32px rgba(224, 30, 38, 0.18);
+    0 1px 0 1px rgba(224, 30, 38, 0.15), 0 8px 32px rgba(224, 30, 38, 0.18);
 
   /* ---- Motion ---- */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);

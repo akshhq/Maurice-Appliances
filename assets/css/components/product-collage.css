@@ -1,5 +1,5 @@
 /* ============================================================
-   MAURICE — Product showcase (infinite marquee)
+   MAURICE — Product showcase (manual horizontal scroll)
    See partials/product-collage.php. A seamlessly looping row of every
    product, shuffled, as compact illustrated cards. Pauses on hover/focus;
    respects prefers-reduced-motion. GPU-accelerated (transform only).
@@ -14,18 +14,14 @@
 
 .showcase {
   position: relative;
-  overflow: hidden;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
 }
 
 .showcase__track {
   display: flex;
   width: max-content;
-  animation: showcase-scroll 170s linear infinite;
-  will-change: transform;
-}
-.showcase:hover .showcase__track,
-.showcase:focus-within .showcase__track {
-  animation-play-state: paused;
 }
 
 .showcase__set {
@@ -35,13 +31,8 @@
   padding-inline: var(--s-5);
 }
 
-@keyframes showcase-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+.showcase__set + .showcase__set {
+  display: none;
 }
 
 .showcase__card {
@@ -116,11 +107,5 @@
   }
   .showcase__frame {
     width: 60px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .showcase__track {
-    animation: none;
   }
 }

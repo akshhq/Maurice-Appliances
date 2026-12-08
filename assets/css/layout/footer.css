@@ -125,7 +125,7 @@
   font-size: var(--fs-sm);
 }
 .footer__field input::placeholder {
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.72);
 }
 .footer__field input:focus-visible {
   outline: none;

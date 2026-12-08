@@ -397,7 +397,7 @@
   transition: color var(--dur-1) var(--ease);
 }
 .mega__promo-links a:hover {
-  color: var(--red);
+  color: var(--red-deep);
 }
 
 /* ============================================================
@@ -416,15 +416,20 @@
 .nav__bulk-btn {
   font-size: var(--fs-xs);
   padding: 0.6em 1.2em;
-  background: var(--red);
-  color: #fff !important;
-  font-weight: 700;
-  box-shadow: 0 4px 14px rgba(224, 30, 38, 0.22);
+  font-weight: 600;
 }
-.nav__bulk-btn:hover {
-  background: var(--red-deep);
-  transform: translateY(-1px);
-  box-shadow: var(--sh-ember);
+.nav__partner-link {
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.28em;
+  transition: color var(--dur-1) var(--ease), text-decoration-color var(--dur-1) var(--ease);
+}
+.nav__partner-link:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
 }
 
 @media (max-width: 1024px) {
@@ -432,8 +437,9 @@
     display: none !important;
   }
 }
-@media (max-width: 768px) {
-  .nav__actions .nav__bulk-btn {
+@media (max-width: 1024px) {
+  .nav__actions .nav__bulk-btn,
+  .nav__actions .nav__partner-link {
     display: none !important;
   }
 }
