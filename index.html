@@ -597,6 +597,8 @@
           <a href="products.html?cat=coolers-ac" class="is-hidden" data-populated-category="coolers-ac">Air Coolers <span></span></a>
         </div>
 
+            <a href="products.html" class="mobile__all-products">Browse all products <span aria-hidden="true">&rarr;</span></a>
+
         <p class="mobile__label">Company & Network</p>
         <a class="mobile__link" href="company/about.html">About Maurice</a>
         <a class="mobile__link" href="dealers/dealers.html"
@@ -1375,15 +1377,26 @@
         <div class="wrap">
           <div class="product-finder__panel">
             <header class="product-finder__header">
-              <p class="product-finder__eyebrow">Product Finder</p>
               <h2 id="finder-title">Find the right appliance</h2>
               <p>Choose a category, then narrow it down by capacity or power.</p>
               <a class="product-finder__link" href="products.html">Browse the full catalogue <span aria-hidden="true">&rarr;</span></a>
             </header>
+            <div class="product-finder__fallback" id="productFinderFallback">
+              <p>Start with a popular category.</p>
+              <ul class="product-finder__fallback-links">
+                <li><a href="products.html?cat=water-heaters">Water Heaters</a></li>
+                <li><a href="products.html?cat=fans">Fans &amp; Ventilation</a></li>
+                <li><a href="products.html?cat=kitchen-appliances">Kitchen Appliances</a></li>
+                <li><a href="products.html?cat=mixer-grinders">Mixer Grinders</a></li>
+              </ul>
+            </div>
             <div id="productFinderApp" hidden>
               <div class="product-finder__step">
                 <h3 class="product-finder__step-title" id="finder-category-label"><span class="product-finder__number" aria-hidden="true">1</span> Choose a category</h3>
-                <div class="product-finder__categories" id="finder-categories" role="group" aria-labelledby="finder-category-label"></div>
+                <div>
+                  <div class="product-finder__categories" id="finder-categories" role="group" aria-labelledby="finder-category-label"></div>
+                  <button type="button" class="product-finder__all-categories" id="finder-show-all">Explore all categories <span aria-hidden="true">&rarr;</span></button>
+                </div>
               </div>
               <div class="product-finder__step">
                 <label class="product-finder__step-title" for="finder-spec"><span class="product-finder__number" aria-hidden="true">2</span> Filter by capacity or power</label>

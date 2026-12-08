@@ -53,6 +53,8 @@ export function initReveals() {
   const items = document.querySelectorAll(".reveal, .section-head");
   if (!items.length) return;
 
+  document.documentElement.classList.add("has-js-reveals");
+
   if (reduceMotion || !("IntersectionObserver" in window)) {
     items.forEach((el) => el.classList.add("in-view"));
     return;

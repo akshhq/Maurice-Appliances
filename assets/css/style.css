@@ -449,14 +449,14 @@ em {
    ============================================================ */
 
 /* ---- Reveal animations ---- */
-.reveal {
+.has-js-reveals .reveal {
   opacity: 0;
   transform: translateY(24px);
   transition:
     opacity 0.72s var(--ease),
     transform 0.72s var(--ease);
 }
-.reveal.in-view {
+.has-js-reveals .reveal.in-view {
   opacity: 1;
   transform: none;
 }
@@ -474,7 +474,7 @@ em {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .has-js-reveals .reveal {
     opacity: 1;
     transform: none;
     transition: none;
