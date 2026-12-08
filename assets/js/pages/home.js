@@ -4,7 +4,8 @@
  * Amazon-style category bento grid, interactive finder & B2B express form.
  */
 
-import { ALL_PRODUCTS, CATEGORIES, COMPANY } from "../data/products.js?v=3.0";
+import { ALL_PRODUCTS, getCategories, getProductBySlug } from "../data/products.js?v=3.0";
+import { formatINR } from "../core/catalog-utils.js?v=3.0";
 import { initProductFinder } from "../modules/product-finder.js?v=3.0";
 import { initReveals } from "../core/scroll.js?v=3.0";
 
@@ -24,6 +25,7 @@ export function initHomePage() {
     console.error("Hero banner slider init error:", err);
   }
 
+  initFeaturedProducts();
   initDynamicHeroStats();
   countUp();
   emberField();
@@ -237,29 +239,61 @@ function initHeroBannerSlider() {
   startTimer();
 }
 
-/* ---- 1. Dynamic Hero Stats ---- */
+/* ---- 1. Catalogue-backed Home Content ---- */
+function initFeaturedProducts() {
+  document.querySelectorAll("[data-featured-product]").forEach((link) => {
+    const { featuredProduct, featuredCategory } = link.dataset;
+    const product = getProductBySlug(featuredProduct, featuredCategory);
+    if (product?.cat !== featuredCategory) {
+      // Do not advertise a missing model or link to an unrelated one.
+      link.href = `products.html?cat=${encodeURIComponent(featuredCategory)}`;
+      return;
+    }
+    const params = new URLSearchParams({ cat: product.cat, model: product.slug });
+    link.href = `product.html?${params}`;
+
+    const cardName = link.querySelector(".bento-item__name");
+    if (cardName) cardName.textContent = product.title;
+    const cardImage = link.querySelector(".bento-item__img");
+    if (cardImage && product.image) {
+      cardImage.src = product.image;
+      cardImage.alt = product.title;
+    }
+    const price = link.querySelector("[data-featured-price]") ||
+      link.closest(".mega__promo-box")?.querySelector("[data-featured-price]");
+    if (price && Number.isFinite(product.mrp) && product.mrp > 0) {
+      price.textContent = formatINR(product.mrp) + (cardName ? "" : " MRP");
+      price.classList.remove("is-hidden");
+    }
+  });
+}
+
 function initDynamicHeroStats() {
-  const prodEl = document.getElementById("heroStatProducts");
-  const catEl = document.getElementById("heroStatCats");
-  const yearsEl = document.getElementById("heroStatYears");
+  const productCount = ALL_PRODUCTS.length;
+  const categories = new Map(getCategories().map(({ id, count }) => [id, count]));
+  const categoryCount = [...categories.values()].filter((count) => count > 0).length;
 
-  const totalProducts = ALL_PRODUCTS.length || 118;
-  const totalCats = CATEGORIES.length || 11;
-  const currentYear = new Date().getFullYear();
-  const yearsBuilt = Math.max(16, currentYear - (COMPANY.established || 2010));
+  for (const [id, count] of [
+    ["heroStatProducts", productCount],
+    ["homeCatalogueCount", productCount],
+    ["heroStatCats", categoryCount],
+  ]) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.dataset.count = String(count);
+      el.textContent = String(count);
+    }
+  }
 
-  if (prodEl) {
-    prodEl.setAttribute("data-count", String(totalProducts));
-    prodEl.textContent = String(totalProducts);
-  }
-  if (catEl) {
-    catEl.setAttribute("data-count", String(totalCats));
-    catEl.textContent = String(totalCats);
-  }
-  if (yearsEl) {
-    yearsEl.setAttribute("data-count", String(yearsBuilt));
-    yearsEl.textContent = String(yearsBuilt);
-  }
+  document.querySelectorAll("[data-populated-category]").forEach((el) => {
+    el.classList.toggle("is-hidden", !categories.get(el.dataset.populatedCategory));
+  });
+
+  document.querySelectorAll(".mobile__cats a").forEach((link) => {
+    const cat = new URL(link.href).searchParams.get("cat");
+    const number = link.querySelector("span");
+    if (number && categories.has(cat)) number.textContent = String(categories.get(cat));
+  });
 }
 
 /* ---- 2. Count Up Stats ---- */
@@ -410,12 +444,12 @@ function initB2BExpressForm() {
 
       if (window.showToast) {
         window.showToast(
-          "Express application received! Our regional distributor manager will call you within 2 hours.",
+          "Your dealership callback request was received.",
           "success",
         );
       } else {
         alert(
-          "Express application received! Our regional distributor manager will call you within 2 hours.",
+          "Your dealership callback request was received.",
         );
       }
       form.reset();

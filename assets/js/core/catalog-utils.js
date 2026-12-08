@@ -11,8 +11,22 @@ import {
 } from "../data/products.js?v=3.0";
 
 export function formatINR(num) {
-  if (num === null || num === undefined || isNaN(num)) return "₹0";
-  return "₹" + Number(num).toLocaleString("en-IN");
+  const amount = Number(num);
+  return Number.isFinite(amount) && amount > 0
+    ? new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2, minimumFractionDigits: 0 }).format(amount)
+    : "Ask for MRP";
+}
+
+export function formatDimensions(value) {
+  const text = String(value ?? "").trim();
+  const match = text.match(/^(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?)$/i);
+  return match ? match.slice(1).join(" × ") + " mm" : text;
+}
+
+export function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[c]);
 }
 
 export function getCategoryIconSvg(slug, stroke = 1.6) {
@@ -72,7 +86,7 @@ export function renderProductVisual(
   if (product.image) {
     const fullSrc = basePath ? `${basePath}/${product.image}` : product.image;
     const alt = isDecorative ? "" : `${product.model} ${product.title}`;
-    return `<img class="pframe ${extraClass}" src="${fullSrc}" alt="${alt}" loading="lazy" decoding="async" ${isDecorative ? 'aria-hidden="true"' : ""} onerror="this.onerror=null;this.classList.add('pframe--fallback')">`;
+    return `<img class="pframe ${extraClass}" src="${fullSrc}" alt="${escapeHTML(alt)}" loading="lazy" decoding="async" ${isDecorative ? 'aria-hidden="true"' : ""} onerror="this.onerror=null;this.classList.add('pframe--fallback')">`;
   }
   return getProductFrameSvg(product.cat, extraClass);
 }
@@ -82,48 +96,27 @@ export function renderProductCard(p, options = {}) {
   const cat = p.category || p.cat || "";
   const productUrl = `${basePath ? basePath + "/" : ""}product.html?cat=${encodeURIComponent(cat)}&model=${encodeURIComponent(p.slug)}`;
 
-  let smartHighlight = "";
-  if (
-    cat === "water-heaters" ||
-    (p.model && p.model.toLowerCase().includes("geyser"))
-  ) {
-    if (p.model.includes("1L") || p.model.includes("3L"))
-      smartHighlight =
-        '<span class="pcard__spec-pill pcard__spec-pill--highlight">1–2 Persons</span>';
-    else if (
-      p.model.includes("6L") ||
-      p.model.includes("10L") ||
-      p.model.includes("15L")
-    )
-      smartHighlight =
-        '<span class="pcard__spec-pill pcard__spec-pill--highlight">2–4 Persons</span>';
-    else if (
-      p.model.includes("25L") ||
-      p.model.includes("35L") ||
-      p.model.includes("50L")
-    )
-      smartHighlight =
-        '<span class="pcard__spec-pill pcard__spec-pill--highlight">4–6+ Persons</span>';
-  } else if (p.wattage) {
-    smartHighlight = `<span class="pcard__spec-pill pcard__spec-pill--highlight">${p.wattage}W</span>`;
-  }
-
+  const primarySpec = p.wattage ? p.wattage + " W" : p.capacity;
+  const smartHighlight = primarySpec
+    ? '<span class="pcard__spec-pill pcard__spec-pill--highlight">' + escapeHTML(primarySpec) + "</span>"
+    : "";
+  const hasMRP = Number.isFinite(p.mrp) && p.mrp > 0;
   const specPills = (p.specs || [])
     .slice(0, 3)
-    .map((s) => `<span class="pcard__spec-pill">${s}</span>`)
+    .map((s) => `<span class="pcard__spec-pill">${escapeHTML(s)}</span>`)
     .join("");
   const compareChecked = getCompareList().includes(p.slug) ? "checked" : "";
 
   return `
-    <article class="pcard reveal" data-name="${(p.model + " " + p.title + " " + (p.specs || []).join(" ")).toLowerCase()}" data-price="${p.mrp || 0}" data-band="${p.priceBand}" data-warranty="${p.warrantyYears}" data-wattage="${p.wattage || 0}" data-title="${p.title}" data-cat="${p.cat || p.category}" data-slug="${p.slug}">
+    <article class="pcard reveal" data-name="${escapeHTML((p.model + " " + p.title + " " + (p.specs || []).join(" ")).toLowerCase())}" data-price="${hasMRP ? p.mrp : ''}" data-band="${p.priceBand}" data-warranty="${p.warrantyYears}" data-wattage="${p.wattage || 0}" data-title="${escapeHTML(p.title)}" data-cat="${p.cat || p.category}" data-slug="${p.slug}">
       <div class="pcard__stage">
-        <a href="${productUrl}" class="pcard__img-wrap" data-cursor="View">
+        <a href="${productUrl}" class="pcard__img-wrap">
           ${renderProductVisual(p, "pcard__image", false, basePath)}
         </a>
       </div>
       <div class="pcard__body">
-        <p class="pcard__model">${p.model}</p>
-        <h3 class="pcard__title"><a href="${productUrl}">${p.title}</a></h3>
+        <p class="pcard__model">${escapeHTML(p.model)}</p>
+        <h3 class="pcard__title"><a href="${productUrl}">${escapeHTML(p.title)}</a></h3>
         <div class="pcard__spec-pills">
           ${smartHighlight}
           ${specPills}
@@ -131,7 +124,7 @@ export function renderProductCard(p, options = {}) {
         <div class="pcard__foot">
           <div class="pcard__price-wrap">
             <span class="pcard__mrp">${formatINR(p.mrp)}</span>
-            <span class="pcard__tax-note">MRP (incl. taxes)</span>
+            ${hasMRP ? '<span class="pcard__tax-note">MRP</span>' : ""}
           </div>
         </div>
       </div>

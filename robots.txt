@@ -16,9 +16,4 @@ Disallow: /sections/
 Disallow: /partials/
 Disallow: /templates/
 
-# Avoid crawling filtered permutations of the catalogue
-Disallow: /*?*band=
-Disallow: /*?*warranty=
-Disallow: /*?*sort=
-
 Sitemap: https://www.mauriceappliances.in/sitemap.xml

@@ -9,6 +9,7 @@ import {
   removeFromCompare,
   clearCompare,
   formatINR,
+  formatDimensions,
   renderProductVisual,
 } from "../core/catalog-utils.js?v=3.0";
 
@@ -139,31 +140,27 @@ export function initCompareDrawer(basePath = "") {
           </tr>
           <tr>
             <td>Power Rating</td>
-            ${products.map((p) => `<td>${p.wattage ? p.wattage + " Watts" : "Standard"}</td>`).join("")}
+            ${products.map((p) => `<td>${p.wattage ? p.wattage + " Watts" : "Not listed"}</td>`).join("")}
           </tr>
           <tr>
             <td>Capacity / Size</td>
-            ${products.map((p) => `<td>${p.capacity || "Standard Configuration"}</td>`).join("")}
+            ${products.map((p) => `<td>${p.capacity || "Not listed"}</td>`).join("")}
           </tr>
           <tr>
             <td>Heating / Element Type</td>
-            ${products.map((p) => `<td>${p.elementType || "High-Grade Component"}</td>`).join("")}
+            ${products.map((p) => `<td>${p.elementType || "Not listed"}</td>`).join("")}
           </tr>
           <tr>
             <td>Chassis Dimensions</td>
-            ${products.map((p) => `<td>${p.dim ? p.dim + " mm" : "Standard"}</td>`).join("")}
+            ${products.map((p) => `<td>${formatDimensions(p.dim) || "Not listed"}</td>`).join("")}
           </tr>
           <tr>
             <td>Net Weight</td>
-            ${products.map((p) => `<td>${p.weight || "Standard"}</td>`).join("")}
+            ${products.map((p) => `<td>${p.netWeight || "Not listed"}</td>`).join("")}
           </tr>
           <tr>
             <td>Warranty Coverage</td>
-            ${products.map((p) => `<td><strong>${p.warranty || "1 Year Complete"}</strong></td>`).join("")}
-          </tr>
-          <tr>
-            <td>BIS / ISI License</td>
-            ${products.map((p) => `<td>${p.certDetails ? p.certDetails.tableValue : (p.isNo && p.cmlNo ? `IS: ${p.isNo} CM/L-${p.cmlNo}` : "ISO 9001:2015")}</td>`).join("")}
+            ${products.map((p) => `<td><strong>${p.warranty || "Not listed"}</strong></td>`).join("")}
           </tr>
         </tbody>
       </table>

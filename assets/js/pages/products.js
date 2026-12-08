@@ -5,16 +5,16 @@
 
 import {
   ALL_PRODUCTS,
-  CATEGORIES,
+  getCategories,
   getCategory,
   getProducts,
 } from "../data/products.js?v=3.0";
 import {
-  formatINR,
   renderProductCard,
-  showToast,
 } from "../core/catalog-utils.js?v=3.0";
 import { initReveals } from "../core/scroll.js?v=3.0";
+
+import { breadcrumbSchema, categoryPath, setPageSEO } from "../core/seo.js";
 
 let initialized = false;
 
@@ -32,7 +32,31 @@ export function initProductsPage() {
 
   // Read URL parameters on load
   const urlParams = new URLSearchParams(window.location.search);
+  const categories = new Map(getCategories().map(({ id, count }) => [id, count]));
   const initialCat = urlParams.get("cat") || "";
+
+  for (const [id, count] of [
+    ["catalogueProductCount", ALL_PRODUCTS.length],
+    ["catalogueCategoryCount", [...categories.values()].filter((count) => count > 0).length],
+  ]) {
+    const el = document.getElementById(id);
+    if (el) el.textContent = count;
+  }
+  document.querySelectorAll("[data-populated-category]").forEach((el) => {
+    el.classList.toggle("is-hidden", !categories.get(el.dataset.populatedCategory));
+  });
+  document.querySelectorAll(".mobile__cats a, .pchip").forEach((el) => {
+    const cat = el.dataset.cat ?? new URL(el.href).searchParams.get("cat");
+    const number = el.querySelector("span");
+    if (!number) return;
+    if (cat && categories.has(cat)) {
+      number.textContent = categories.get(cat);
+      el.classList.toggle("is-hidden", !categories.get(cat));
+    } else if (cat === "") {
+      number.textContent = ALL_PRODUCTS.length;
+    }
+  });
+  countEl?.closest(".pcount")?.classList.remove("is-hidden");
   const initialQ = urlParams.get("q") || "";
   const initialSort = urlParams.get("sort") || "featured";
 
@@ -45,6 +69,18 @@ export function initProductsPage() {
     wattages: urlParams.getAll("wattage").map((w) => parseInt(w, 10)),
     capacities: urlParams.getAll("capacity"),
   };
+
+  const titleEl = document.getElementById("categoryPageTitle");
+  const leadEl = document.getElementById("categoryPageLead");
+  const bcEl = document.getElementById("categoryTitleBreadcrumb");
+
+  const hasPrice = (p) => Number.isFinite(p.mrp) && p.mrp > 0;
+  function comparePrices(a, b, order) {
+    const knownA = hasPrice(a);
+    const knownB = hasPrice(b);
+    if (knownA !== knownB) return knownA ? -1 : 1;
+    return knownA ? (a.mrp - b.mrp) * order : 0;
+  }
 
   if (searchInput && initialQ) searchInput.value = initialQ;
   if (sortSelect && initialSort) sortSelect.value = initialSort;
@@ -61,11 +97,11 @@ export function initProductsPage() {
       }
       // Price bands
       if (state.bands.length > 0) {
-        if (!state.bands.includes(p.priceBand)) return false;
+        if (!hasPrice(p) || !state.bands.includes(p.priceBand)) return false;
       }
       // Warranties
       if (state.warrs.length > 0) {
-        if (!state.warrs.some((w) => (p.warrantyYears || 1) >= w)) return false;
+        if (!state.warrs.some((w) => (p.warrantyYears || 0) >= w)) return false;
       }
       // Wattages
       if (state.wattages.length > 0) {
@@ -86,13 +122,13 @@ export function initProductsPage() {
     list.sort((a, b) => {
       switch (state.sort) {
         case "price-asc":
-          return (a.mrp || 0) - (b.mrp || 0);
+          return comparePrices(a, b, 1);
         case "price-desc":
-          return (b.mrp || 0) - (a.mrp || 0);
+          return comparePrices(a, b, -1);
         case "name":
           return (a.title || "").localeCompare(b.title || "");
         case "warranty":
-          return (b.warrantyYears || 1) - (a.warrantyYears || 1);
+          return (b.warrantyYears || 0) - (a.warrantyYears || 0);
         default:
           return 0;
       }
@@ -117,21 +153,29 @@ export function initProductsPage() {
       .map((p) => renderProductCard(p, { basePath, showCompare: true }))
       .join("");
 
-    if (state.cat) {
-      const catObj = getCategory(state.cat);
-      if (catObj) {
-        const titleEl = document.getElementById("categoryPageTitle");
-        const leadEl = document.getElementById("categoryPageLead");
-        const bcEl = document.getElementById("categoryTitleBreadcrumb");
-        if (titleEl) titleEl.textContent = `${catObj.name} Collection`;
-        if (leadEl)
-          leadEl.textContent =
-            catObj.blurb ||
-            "Engineered for Indian homes — BIS (ISI) certified for safety and lasting performance.";
-        if (bcEl) bcEl.textContent = catObj.name;
-      }
-    }
+    const catObj = getCategory(state.cat);
+    const indexableCategory = catObj && getProducts(catObj.id).length ? catObj : null;
+    const path = categoryPath(indexableCategory?.id);
+    const pageName = indexableCategory?.name || "Product Catalogue";
+    setPageSEO({
+      title: pageName + " | Maurice Appliances",
+      description: indexableCategory
+        ? "Browse Maurice " + indexableCategory.name.toLowerCase() + ". View individual models, verified specifications and listed MRPs."
+        : "Browse the Maurice home and kitchen appliance catalogue. See model prices where listed and compare specifications by category.",
+      path,
+      index: !state.q && (!state.cat || !!indexableCategory),
+      schema: [
+        breadcrumbSchema([
+          ["Home", ""],
+          ["Products", categoryPath()],
+          ...(indexableCategory ? [[indexableCategory.name, path]] : []),
+        ]),
+      ],
+    });
 
+    if (titleEl) titleEl.textContent = catObj ? `${catObj.name} Collection` : "All Products";
+    if (leadEl) leadEl.textContent = catObj?.blurb || "Explore the Maurice range by appliance category.";
+    if (bcEl) bcEl.textContent = catObj?.name || "All Products";
     renderActivePills();
     updateURL();
 
