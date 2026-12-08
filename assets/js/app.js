@@ -5,7 +5,7 @@
 
 import { CONFIG } from "./core/config.js?v=3.0";
 import { runLoader } from "./core/loader.js?v=3.0";
-import { initScroll, initReveals } from "./core/scroll.js?v=3.0";
+import { initScroll, initReveals } from "./core/scroll.js?v=3.1";
 import { initNav } from "./modules/nav.js?v=3.0";
 import { initForms } from "./modules/forms.js?v=3.0";
 import { initInquiryModal } from "./modules/inquiry-modal.js?v=3.0";

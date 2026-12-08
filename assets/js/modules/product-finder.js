@@ -1,7 +1,11 @@
 /** Homepage catalogue preview. Keep native controls stable as results update. */
 import { CATEGORIES, PRODUCTS_BY_CAT } from "../data/products.js?v=3.0";
 import { escapeHTML, formatINR, getCategoryIconSvg, renderProductVisual } from "../core/catalog-utils.js?v=3.0";
-import { buildFinderSearch, getFinderVisibleCategories } from "./finder-state.js?v=1.0";
+import {
+  buildFinderSearch,
+  getFinderInitiallyExpanded,
+  getFinderVisibleCategories,
+} from "./finder-state.js?v=1.1";
 
 const PREVIEW_LIMIT = 3;
 const details = (product) =>
@@ -51,7 +55,7 @@ export function initProductFinder() {
   let categoryId = categories.some(({ id }) => id === requestedCategory)
     ? requestedCategory
     : categories.find(({ id }) => id === "water-heaters")?.id || categories[0].id;
-  let allCategoriesVisible = false;
+  let allCategoriesVisible = getFinderInitiallyExpanded(categories, categoryId);
   let buttons = [];
 
   function syncUrl() {
@@ -67,7 +71,7 @@ export function initProductFinder() {
     const visibleCategories = getFinderVisibleCategories(categories, allCategoriesVisible);
     categoryGroup.innerHTML = visibleCategories.map(({ id, name }) =>
       '<button type="button" class="product-finder__category" data-cat="' + escapeHTML(id) +
-      '" aria-controls="finder-results" aria-pressed="false">' + getCategoryIconSvg(id) +
+      '" aria-controls="finder-results" aria-pressed="' + String(id === categoryId) + '">' + getCategoryIconSvg(id) +
       '<span>' + escapeHTML(name) + '</span></button>').join("");
     buttons = [...categoryGroup.querySelectorAll("button")];
 
@@ -115,7 +119,6 @@ export function initProductFinder() {
   showAllButton?.addEventListener("click", () => {
     allCategoriesVisible = true;
     renderCategoryButtons();
-    updateCategory();
     categoryGroup.querySelector(`[data-cat="${categoryId}"]`)?.focus();
   });
   spec.addEventListener("change", () => {

@@ -18,6 +18,11 @@ export function getFinderVisibleCategories(categories, expanded = false) {
   return [...priority, ...remaining].slice(0, 4);
 }
 
+export function getFinderInitiallyExpanded(categories, categoryId) {
+  if (!categoryId) return false;
+  return !getFinderVisibleCategories(categories).some(({ id }) => id === categoryId);
+}
+
 export function buildFinderSearch(search, { categoryId, spec = "" }) {
   const params = new URLSearchParams(search);
   params.set("finderCat", categoryId);

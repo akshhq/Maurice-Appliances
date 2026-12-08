@@ -6,9 +6,9 @@
 
 import { ALL_PRODUCTS, getCategories, getProductBySlug } from "../data/products.js?v=3.0";
 import { formatINR } from "../core/catalog-utils.js?v=3.0";
-import { initProductFinder } from "../modules/product-finder.js?v=3.2";
-import { initReveals } from "../core/scroll.js?v=3.0";
-import { validateExpressDealerFields } from "../modules/form-validation.js?v=1.0";
+import { initProductFinder } from "../modules/product-finder.js?v=3.3";
+import { initReveals } from "../core/scroll.js?v=3.1";
+import { validateExpressDealerFields } from "../modules/form-validation.js?v=1.1";
 import { getHeroPlaybackState } from "../modules/hero-playback.js?v=1.0";
 
 const reduceMotion = window.matchMedia(
@@ -468,7 +468,14 @@ function initB2BExpressForm() {
 
   Object.entries(fields).forEach(([name, field]) => {
     field?.addEventListener("input", () => {
-      setFieldError(name);
+      if (field.getAttribute("aria-invalid") === "true") {
+        const validation = validateExpressDealerFields({
+          name: fields.name?.value,
+          city: fields.city?.value,
+          phone: fields.phone?.value,
+        });
+        setFieldError(name, validation.errors[name]);
+      }
       if (status?.classList.contains("is-error")) setStatus("");
     });
   });

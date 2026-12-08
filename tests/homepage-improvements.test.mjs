@@ -1,10 +1,25 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 
 let validateExpressDealerFields;
 let getHeroPlaybackState;
 let getFinderVisibleCategories;
 let buildFinderSearch;
+let getFinderInitiallyExpanded;
+const homepageHtml = await readFile(new URL("../index.html", import.meta.url), "utf8");
+const homeControllerSource = await readFile(
+  new URL("../assets/js/pages/home.js", import.meta.url),
+  "utf8",
+);
+const appEntrySource = await readFile(
+  new URL("../assets/js/app.js", import.meta.url),
+  "utf8",
+);
+const finderSource = await readFile(
+  new URL("../assets/js/modules/product-finder.js", import.meta.url),
+  "utf8",
+);
 try {
   ({ validateExpressDealerFields } = await import(
     "../assets/js/modules/form-validation.js"
@@ -22,12 +37,13 @@ try {
 }
 
 try {
-  ({ getFinderVisibleCategories, buildFinderSearch } = await import(
+  ({ getFinderVisibleCategories, buildFinderSearch, getFinderInitiallyExpanded } = await import(
     "../assets/js/modules/finder-state.js"
   ));
 } catch {
   getFinderVisibleCategories = undefined;
   buildFinderSearch = undefined;
+  getFinderInitiallyExpanded = undefined;
 }
 
 test("accepts a complete express-dealer request with an Indian mobile number", () => {
@@ -59,6 +75,20 @@ test("rejects malformed express-dealer phone numbers without discarding valid fi
       name: "Aditi Sharma",
       city: "Shimla",
       phone: "callback please",
+    }),
+    {
+      valid: false,
+      errors: { phone: "Enter a valid 10-digit Indian mobile number." },
+    },
+  );
+});
+
+test("rejects text-bearing phone entries even when they contain ten mobile digits", () => {
+  assert.deepEqual(
+    validateExpressDealerFields({
+      name: "Aditi Sharma",
+      city: "Shimla",
+      phone: "callback 98765 43210",
     }),
     {
       valid: false,
@@ -153,5 +183,44 @@ test("preserves a finder choice in a shareable homepage query string", () => {
       spec: "15 Ltr",
     }),
     "?source=hero&finderCat=water-heaters&finderSpec=15+Ltr",
+  );
+});
+
+test("reveals a requested non-priority finder category instead of hiding its restored state", () => {
+  assert.equal(
+    typeof getFinderInitiallyExpanded,
+    "function",
+    "the finder needs an initial-visibility policy for restored category links",
+  );
+
+  const categories = [
+    { id: "water-heaters" },
+    { id: "fans" },
+    { id: "kitchen-appliances" },
+    { id: "mixer-grinders" },
+    { id: "room-heaters" },
+  ];
+
+  assert.equal(getFinderInitiallyExpanded(categories, "water-heaters"), false);
+  assert.equal(getFinderInitiallyExpanded(categories, "room-heaters"), true);
+});
+
+test("keeps changed homepage modules and international phone input cache-safe", () => {
+  assert.match(homepageHtml, /src="assets\/js\/app\.js\?v=3\.3"/);
+  assert.match(homepageHtml, /src="assets\/js\/pages\/home\.js\?v=3\.6"/);
+  assert.match(homeControllerSource, /product-finder\.js\?v=3\.3/);
+  assert.match(homeControllerSource, /core\/scroll\.js\?v=3\.1/);
+  assert.match(homeControllerSource, /form-validation\.js\?v=1\.1/);
+  assert.match(appEntrySource, /core\/scroll\.js\?v=3\.1/);
+
+  const phoneField = homepageHtml.match(/<input\s+type="tel"[\s\S]*?\/>/)?.[0] || "";
+  assert.match(phoneField, /maxlength="15"/);
+  assert.match(phoneField, /pattern="[^"]*\\\+91[^"]*"/);
+});
+
+test("does not rebuild the selected finder specification merely to reveal more categories", () => {
+  assert.doesNotMatch(
+    finderSource,
+    /allCategoriesVisible = true;\s*renderCategoryButtons\(\);\s*updateCategory\(\);/,
   );
 });
