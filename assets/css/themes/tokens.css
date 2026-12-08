@@ -145,7 +145,6 @@
   --nav-h: 76px;
   --nav-total: var(--nav-h);
   --z-nav: 100;
-  --z-cursor: 9999;
   --z-loader: 10000;
   --z-modal: 500;
   --z-toast: 600;
