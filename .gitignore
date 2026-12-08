@@ -81,3 +81,15 @@ media/new media/
 media/new media
 media/new_media/
 media/new_media
+/changes.txt
+
+# Maurice source reference copies (not deployed)
+/assets/Brochure.pdf
+/assets/COMPANY PROFILE.pdf
+/assets/Catalogue.pdf
+/assets/Items Description.pdf
+/assets/Product name with MRP.pdf
+/assets/photos.zip
+/assets/photos/
+
+/catalogue-verification.csv
