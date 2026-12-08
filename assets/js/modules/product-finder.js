@@ -1,76 +1,87 @@
-/**
- * Browse source-backed catalogue entries by category and known specification.
- */
+/** Homepage catalogue preview. Keep native controls stable as results update. */
 import { CATEGORIES, PRODUCTS_BY_CAT } from "../data/products.js?v=3.0";
-import { escapeHTML, getCategoryIconSvg, renderProductCard } from "../core/catalog-utils.js?v=3.0";
-import { initReveals } from "../core/scroll.js?v=3.0";
+import { escapeHTML, formatINR, getCategoryIconSvg, renderProductVisual } from "../core/catalog-utils.js?v=3.0";
+
+const PREVIEW_LIMIT = 3;
+const details = (product) =>
+  [product.capacity, product.wattage ? product.wattage + " W" : ""].filter(Boolean);
+
+function renderMatch(product, categoryId) {
+  const href = "product.html?cat=" + encodeURIComponent(categoryId) +
+    "&amp;model=" + encodeURIComponent(product.slug);
+  const spec = escapeHTML(details(product).join(" · "));
+  const price = formatINR(product.mrp);
+  const hasMRP = Number.isFinite(product.mrp) && product.mrp > 0;
+
+  return `
+    <li>
+      <a class="product-finder__match" href="${href}">
+        <span class="product-finder__thumb">
+          ${renderProductVisual(product, "", true)}
+        </span>
+        <span class="product-finder__info">
+          <span class="product-finder__name">${escapeHTML(product.title)}</span>
+          ${spec ? '<span class="product-finder__spec">' + spec + '</span>' : ""}
+          <span class="product-finder__price">${hasMRP ? "MRP " : ""}${escapeHTML(price)}</span>
+        </span>
+      </a>
+    </li>`;
+}
 
 export function initProductFinder() {
   const container = document.getElementById("productFinderApp");
   if (!container || container.dataset.finderReady) return;
-  container.dataset.finderReady = "true";
-  const categories = CATEGORIES.filter(({ id }) => PRODUCTS_BY_CAT[id]?.length);
-  if (!categories.length) {
-    container.innerHTML = '<p>No products are currently listed.</p>';
-    return;
-  }
-  let category = categories.find(({ id }) => id === "water-heaters") || categories[0];
-  let specificationIndex = -1;
 
-  function render(focusTarget) {
-    const products = PRODUCTS_BY_CAT[category.id];
-    const details = (product) => [product.capacity, product.wattage ? product.wattage + " W" : ""].filter(Boolean);
+  const categories = CATEGORIES.filter(({ id }) => PRODUCTS_BY_CAT[id]?.length);
+  if (!categories.length) return;
+
+  const categoryGroup = container.querySelector("#finder-categories");
+  const spec = container.querySelector("#finder-spec");
+  const results = container.querySelector("#finder-results");
+  const status = container.querySelector("#finder-status");
+  const browse = container.querySelector("#finder-browse");
+  const option = (text, value) => new Option(text, value);
+
+  let categoryId = categories.find(({ id }) => id === "water-heaters")?.id || categories[0].id;
+  categoryGroup.innerHTML = categories.map(({ id, name }) =>
+    '<button type="button" class="product-finder__category" data-cat="' + escapeHTML(id) +
+    '" aria-controls="finder-results" aria-pressed="false">' + getCategoryIconSvg(id) +
+    '<span>' + escapeHTML(name) + '</span></button>').join("");
+  const buttons = [...categoryGroup.querySelectorAll("button")];
+
+  function renderMatches() {
+    const products = PRODUCTS_BY_CAT[categoryId];
+    const matches = spec.value ? products.filter((p) => details(p).includes(spec.value)) : products;
+    const preview = matches.slice(0, PREVIEW_LIMIT);
+    const summary = matches.length === 1 ? "1 model" : matches.length + " models";
+    status.textContent = preview.length < matches.length ? "Showing " + preview.length + " of " + summary : summary;
+    results.innerHTML = preview.map((product) => renderMatch(product, categoryId)).join("");
+  }
+
+  function updateCategory() {
+    for (const button of buttons) {
+      button.setAttribute("aria-pressed", String(button.dataset.cat === categoryId));
+    }
+    const products = PRODUCTS_BY_CAT[categoryId];
     const options = [...new Set(products.flatMap(details))]
       .sort((a, b) => String(a).localeCompare(String(b), "en-IN", { numeric: true }));
-    const selected = options[specificationIndex];
-    const matches = selected ? products.filter((product) => details(product).includes(selected)) : products;
-    const cards = matches.slice(0, 3).map((product) => renderProductCard(product)).join("");
-    const url = "products.html?cat=" + encodeURIComponent(category.id);
-    container.innerHTML = `
-      <div class="finder-card">
-        <div class="finder-header">
-          <span class="eyebrow">Product Finder</span>
-          <h2>Find Your ${escapeHTML(category.name)}</h2>
-          <p class="text-muted">Explore models using capacities and power ratings listed in the catalogue.</p>
-        </div>
-        <div class="finder-step">
-          <p class="finder-step__title"><span class="step-num">1</span> Select an appliance category</p>
-          <div class="finder-cat-chips">
-            ${categories.map(({ id, name }) => `
-              <button type="button" class="finder-cat-btn ${id === category.id ? "active" : ""}" data-cat="${id}" aria-pressed="${id === category.id}">
-                ${getCategoryIconSvg(id)}
-                <span>${escapeHTML(name)}</span>
-              </button>`).join("")}
-          </div>
-        </div>
-        <div class="finder-step">
-          <label class="finder-step__title" for="finder-spec"><span class="step-num">2</span> Filter by a listed specification</label>
-          <select id="finder-spec" class="form-input">
-            <option value="-1">All specifications</option>
-            ${options.map((option, i) => `<option value="${i}" ${i === specificationIndex ? "selected" : ""}>${escapeHTML(option)}</option>`).join("")}
-          </select>
-        </div>
-        <div class="finder-step" style="border-bottom:none">
-          <p class="finder-step__title"><span class="step-num">3</span> ${Math.min(3, matches.length)} of ${matches.length} matching models</p>
-          <div class="finder-recs-grid">${cards}</div>
-          <a href="${url}" class="btn btn--xs btn--ghost">Browse all ${escapeHTML(category.name)}</a>
-        </div>
-      </div>`;
 
-    container.querySelectorAll(".pcard").forEach((card) => card.classList.add("in-view"));
-    initReveals();
-    container.querySelectorAll(".finder-cat-btn").forEach((button) => {
-      button.addEventListener("click", () => {
-        category = categories.find(({ id }) => id === button.dataset.cat);
-        specificationIndex = -1;
-        render(".finder-cat-btn.active");
-      });
-    });
-    container.querySelector("#finder-spec").addEventListener("change", (event) => {
-      specificationIndex = Number(event.target.value);
-      render("#finder-spec");
-    });
-    if (focusTarget) container.querySelector(focusTarget)?.focus({ preventScroll: true });
+    spec.replaceChildren(option(options.length ? "Any capacity or power" : "No listed capacity or power", ""),
+      ...options.map((value) => option(value, value)));
+    spec.disabled = !options.length;
+    browse.href = "products.html?cat=" + encodeURIComponent(categoryId);
+    renderMatches();
   }
-  render();
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      if (button.dataset.cat === categoryId) return;
+      categoryId = button.dataset.cat;
+      updateCategory();
+    });
+  }
+  spec.addEventListener("change", renderMatches);
+  updateCategory();
+  container.dataset.finderReady = "true";
+  container.hidden = false;
 }

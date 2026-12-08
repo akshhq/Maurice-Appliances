@@ -6,7 +6,7 @@
 
 import { ALL_PRODUCTS, getCategories, getProductBySlug } from "../data/products.js?v=3.0";
 import { formatINR } from "../core/catalog-utils.js?v=3.0";
-import { initProductFinder } from "../modules/product-finder.js?v=3.0";
+import { initProductFinder } from "../modules/product-finder.js?v=3.2";
 import { initReveals } from "../core/scroll.js?v=3.0";
 
 const reduceMotion = window.matchMedia(
