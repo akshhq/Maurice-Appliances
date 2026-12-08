@@ -1470,7 +1470,7 @@
               <p>
                 Leave your name, city and phone number to request a dealership callback.
               </p>
-              <form id="expressDealerForm" novalidate>
+              <form id="expressDealerForm" novalidate aria-describedby="expressDealerStatus">
                 <div class="field" style="margin-bottom: var(--s-3)">
                   <label for="exp-name"
                     >Full Name <span class="req">*</span></label
@@ -1480,8 +1480,11 @@
                     id="exp-name"
                     name="name"
                     required
+                    autocomplete="name"
+                    aria-describedby="exp-name-error"
                     placeholder="Your Name / Business Name"
                   />
+                  <p class="field__error" id="exp-name-error" hidden></p>
                 </div>
                 <div class="field" style="margin-bottom: var(--s-3)">
                   <label for="exp-city"
@@ -1492,8 +1495,11 @@
                     id="exp-city"
                     name="city"
                     required
+                    autocomplete="address-level2"
+                    aria-describedby="exp-city-error"
                     placeholder="e.g. Shimla / Ludhiana / Jaipur"
                   />
+                  <p class="field__error" id="exp-city-error" hidden></p>
                 </div>
                 <div class="field" style="margin-bottom: var(--s-4)">
                   <label for="exp-phone"
@@ -1504,8 +1510,15 @@
                     id="exp-phone"
                     name="phone"
                     required
+                    inputmode="numeric"
+                    autocomplete="tel-national"
+                    pattern="[6-9][0-9]{9}"
+                    minlength="10"
+                    maxlength="10"
+                    aria-describedby="exp-phone-error"
                     placeholder="10-digit mobile number"
                   />
+                  <p class="field__error" id="exp-phone-error" hidden></p>
                 </div>
                 <button type="submit" class="btn btn--lg" style="width: 100%">
                   <span>Request Express Call</span>
@@ -1525,6 +1538,7 @@
                     />
                   </svg>
                 </button>
+                <p id="expressDealerStatus" class="b2b-form-status" role="status" aria-live="polite"></p>
               </form>
             </div>
           </div>

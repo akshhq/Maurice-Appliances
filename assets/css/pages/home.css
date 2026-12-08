@@ -793,6 +793,28 @@
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
+
+.b2b-express-form .field__error {
+  margin-top: var(--s-1);
+  color: #a80e16;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.b2b-form-status {
+  min-height: 1.5em;
+  margin-top: var(--s-3);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.b2b-form-status.is-error {
+  color: #a80e16;
+}
+
+.b2b-form-status.is-success {
+  color: #086b42;
+}
 .product-finder__thumb {
   display: grid;
   place-items: center;

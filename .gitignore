@@ -93,3 +93,6 @@ media/new_media
 /assets/photos/
 
 /catalogue-verification.csv
+
+# Agent execution ledgers and review packages
+.superpowers/

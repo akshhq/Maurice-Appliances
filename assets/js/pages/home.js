@@ -8,6 +8,7 @@ import { ALL_PRODUCTS, getCategories, getProductBySlug } from "../data/products.
 import { formatINR } from "../core/catalog-utils.js?v=3.0";
 import { initProductFinder } from "../modules/product-finder.js?v=3.2";
 import { initReveals } from "../core/scroll.js?v=3.0";
+import { validateExpressDealerFields } from "../modules/form-validation.js?v=1.0";
 
 const reduceMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
@@ -405,20 +406,58 @@ function initB2BExpressForm() {
   const form = document.getElementById("expressDealerForm");
   if (!form) return;
 
+  const status = document.getElementById("expressDealerStatus");
+  const fields = Object.fromEntries(
+    ["name", "city", "phone"].map((name) => [
+      name,
+      form.querySelector(`[name="${name}"]`),
+    ]),
+  );
+
+  function setFieldError(name, message = "") {
+    const field = fields[name];
+    const error = document.getElementById(`exp-${name}-error`);
+    if (!field || !error) return;
+
+    field.classList.toggle("invalid", Boolean(message));
+    field.setAttribute("aria-invalid", message ? "true" : "false");
+    error.textContent = message;
+    error.hidden = !message;
+  }
+
+  function setStatus(message, state = "") {
+    if (!status) return;
+    status.textContent = message;
+    status.className = `b2b-form-status${state ? ` is-${state}` : ""}`;
+  }
+
+  Object.entries(fields).forEach(([name, field]) => {
+    field?.addEventListener("input", () => {
+      setFieldError(name);
+      if (status?.classList.contains("is-error")) setStatus("");
+    });
+  });
+
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    const name = form.querySelector('[name="name"]')?.value.trim();
-    const city = form.querySelector('[name="city"]')?.value.trim();
-    const phone = form.querySelector('[name="phone"]')?.value.trim();
+    const validation = validateExpressDealerFields({
+      name: fields.name?.value,
+      city: fields.city?.value,
+      phone: fields.phone?.value,
+    });
 
-    if (!name || !city || !phone) {
-      if (window.showToast)
-        window.showToast(
-          "Please fill all 3 fields for express callback.",
-          "warning",
-        );
+    Object.entries(fields).forEach(([name]) => {
+      setFieldError(name, validation.errors[name]);
+    });
+
+    if (!validation.valid) {
+      setStatus("Check the highlighted fields, then try again.", "error");
+      const firstInvalid = Object.keys(validation.errors)[0];
+      fields[firstInvalid]?.focus();
       return;
     }
+
+    setStatus("");
 
     const btn = form.querySelector('button[type="submit"]');
     const originalLabel = btn ? btn.innerHTML : "";
@@ -447,11 +486,8 @@ function initB2BExpressForm() {
           "Your dealership callback request was received.",
           "success",
         );
-      } else {
-        alert(
-          "Your dealership callback request was received.",
-        );
       }
+      setStatus("Your dealership callback request was received.", "success");
       form.reset();
     } catch (error) {
       console.error("Express dealer callback error:", error);
@@ -461,6 +497,7 @@ function initB2BExpressForm() {
           "error",
         );
       }
+      setStatus("We could not submit your request. Please try again.", "error");
     } finally {
       if (btn) {
         btn.disabled = false;
