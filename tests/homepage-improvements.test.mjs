@@ -2,12 +2,21 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 let validateExpressDealerFields;
+let getHeroPlaybackState;
 try {
   ({ validateExpressDealerFields } = await import(
     "../assets/js/modules/form-validation.js"
   ));
 } catch {
   validateExpressDealerFields = undefined;
+}
+
+try {
+  ({ getHeroPlaybackState } = await import(
+    "../assets/js/modules/hero-playback.js"
+  ));
+} catch {
+  getHeroPlaybackState = undefined;
 }
 
 test("accepts a complete express-dealer request with an Indian mobile number", () => {
@@ -64,5 +73,35 @@ test("identifies each required express-dealer field independently", () => {
         phone: "Enter a valid 10-digit Indian mobile number.",
       },
     },
+  );
+});
+
+test("keeps the homepage carousel still when reduced motion is requested", () => {
+  assert.equal(
+    typeof getHeroPlaybackState,
+    "function",
+    "the homepage needs a reusable carousel playback policy",
+  );
+
+  assert.deepEqual(
+    getHeroPlaybackState({ reducedMotion: true, userPaused: false, visible: true }),
+    { canAutoplay: false, isPaused: true, label: "Play carousel" },
+  );
+});
+
+test("uses an explicit user pause state before scheduling carousel autoplay", () => {
+  assert.equal(
+    typeof getHeroPlaybackState,
+    "function",
+    "the homepage needs a reusable carousel playback policy",
+  );
+
+  assert.deepEqual(
+    getHeroPlaybackState({ reducedMotion: false, userPaused: true, visible: true }),
+    { canAutoplay: false, isPaused: true, label: "Play carousel" },
+  );
+  assert.deepEqual(
+    getHeroPlaybackState({ reducedMotion: false, userPaused: false, visible: true }),
+    { canAutoplay: true, isPaused: false, label: "Pause carousel" },
   );
 });

@@ -645,7 +645,7 @@
                 class="hero-banner__slide"
                 role="group"
                 aria-roledescription="slide"
-                aria-label="Slide 1 of 4: Cool Touch Electric Kettle"
+                aria-label="Slide 1 of 5: Cool Touch Electric Kettle"
               >
                 <a
                   href="product.html?cat=kitchen-appliances&amp;model=unique-kettle-15-unique-double-wall-cool-touch-electric-kettle-15-l-1500w"
@@ -658,6 +658,7 @@
                     loading="eager" fetchpriority="high"
                     decoding="async"
                   />
+                  <span class="hero-banner__label">Cool Touch Kettle <span>View product</span></span>
                 </a>
               </div>
 
@@ -666,7 +667,7 @@
                 class="hero-banner__slide"
                 role="group"
                 aria-roledescription="slide"
-                aria-label="Slide 2 of 4: 3-in-1 Multipurpose Kettle"
+                aria-label="Slide 2 of 5: 3-in-1 Multipurpose Kettle"
               >
                 <a
                   href="product.html?cat=kitchen-appliances&amp;model=multipurpose-kettle-15-multipurpose-electric-kettle-15-l-1200w-with-3-in-1-accessories"
@@ -679,6 +680,7 @@
                     loading="lazy"
                     decoding="async"
                   />
+                  <span class="hero-banner__label">Multipurpose Kettle <span>View product</span></span>
                 </a>
               </div>
 
@@ -687,7 +689,7 @@
                 class="hero-banner__slide"
                 role="group"
                 aria-roledescription="slide"
-                aria-label="Slide 3 of 4: Flash Stainless Steel Kettle"
+                aria-label="Slide 3 of 5: Flash Stainless Steel Kettle"
               >
                 <a
                   href="product.html?cat=kitchen-appliances&amp;model=flash-kettle-15-flash-electric-kettle-15-l-1200w-stainless-steel"
@@ -700,6 +702,7 @@
                     loading="lazy"
                     decoding="async"
                   />
+                  <span class="hero-banner__label">Flash Kettle <span>View product</span></span>
                 </a>
               </div>
 
@@ -708,7 +711,7 @@
                 class="hero-banner__slide"
                 role="group"
                 aria-roledescription="slide"
-                aria-label="Slide 4 of 4: Electric Dry Irons"
+                aria-label="Slide 4 of 5: Electric Dry Irons"
               >
                 <a
                   href="product.html?cat=irons&amp;model=steelo-steelo-heavy-duty-dry-iron-1000-watts"
@@ -721,6 +724,29 @@
                     loading="lazy"
                     decoding="async"
                   />
+                  <span class="hero-banner__label">Heavy-duty Dry Iron <span>View product</span></span>
+                </a>
+              </div>
+
+              <!-- Slide 5 -->
+              <div
+                class="hero-banner__slide"
+                role="group"
+                aria-roledescription="slide"
+                aria-label="Slide 5 of 5: Explore the Maurice appliance range"
+              >
+                <a href="products.html" class="hero-banner__link hero-banner__link--range">
+                  <span class="hero-banner__range-copy">
+                    <span>Made for Indian homes</span>
+                    <strong>Comfort, cooking &amp; care for every day.</strong>
+                    <em>Explore the complete Maurice range <span aria-hidden="true">&rarr;</span></em>
+                  </span>
+                  <span class="hero-banner__range-products" aria-hidden="true">
+                    <img src="assets/images/catalogue-verified/water-heaters-lava-15l.webp" alt="" />
+                    <img src="assets/images/catalogue-verified/fans-star.webp" alt="" />
+                    <img src="assets/images/catalogue-verified/mixer-grinders-perfect.webp" alt="" />
+                    <img src="assets/images/catalogue-verified/irons-supreme.webp" alt="" />
+                  </span>
                 </a>
               </div>
             </div>
@@ -762,13 +788,14 @@
             </svg>
           </button>
 
-          <!-- Carousel Pagination Dots & 7s Progress Bar Indicator -->
-          <div
-            class="hero-banner__dots"
-            id="heroSliderDots"
-            role="tablist"
-            aria-label="Banner Slides"
-          >
+          <!-- Carousel Pagination and playback controls -->
+          <div class="hero-banner__controls">
+            <div
+              class="hero-banner__dots"
+              id="heroSliderDots"
+              role="tablist"
+              aria-label="Banner slides"
+            >
             <button
               type="button"
               class="hero-banner__dot is-active"
@@ -809,6 +836,24 @@
             >
               <span class="hero-banner__dot-fill"></span>
             </button>
+              <button
+                type="button"
+                class="hero-banner__dot"
+                data-index="4"
+                role="tab"
+                aria-selected="false"
+                aria-label="Slide 5: Explore the Maurice range"
+              >
+                <span class="hero-banner__dot-fill"></span>
+              </button>
+            </div>
+            <button
+              type="button"
+              class="hero-banner__toggle"
+              id="heroSliderToggle"
+              aria-label="Pause carousel"
+              aria-pressed="false"
+            ><span>Pause</span></button>
           </div>
         </div>
       </section>
@@ -869,10 +914,10 @@
                 </svg>
               </a>
               <a
-                href="dealers/become-dealer.html"
+                href="dealers/dealers.html"
                 class="btn btn--lg btn--ghost"
               >
-                <span>Become a Dealer</span>
+                <span>Find a dealer near you</span>
               </a>
             </div>
           </div>

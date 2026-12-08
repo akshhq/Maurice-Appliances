@@ -9,6 +9,7 @@ import { formatINR } from "../core/catalog-utils.js?v=3.0";
 import { initProductFinder } from "../modules/product-finder.js?v=3.2";
 import { initReveals } from "../core/scroll.js?v=3.0";
 import { validateExpressDealerFields } from "../modules/form-validation.js?v=1.0";
+import { getHeroPlaybackState } from "../modules/hero-playback.js?v=1.0";
 
 const reduceMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
@@ -42,6 +43,7 @@ function initHeroBannerSlider() {
   const dotsWrap = document.getElementById("heroSliderDots");
   const prevBtn = document.getElementById("heroSliderPrev");
   const nextBtn = document.getElementById("heroSliderNext");
+  const toggleBtn = document.getElementById("heroSliderToggle");
 
   if (!slider || !track) return;
 
@@ -56,7 +58,22 @@ function initHeroBannerSlider() {
 
   let currentIndex = 0;
   let autoTimer = null;
+  let userPaused = reduceMotion;
+  let pointerPaused = false;
   const slideInterval = 7000; // 7 seconds loop
+
+  function updatePlaybackControl() {
+    const playback = getHeroPlaybackState({
+      reducedMotion,
+      userPaused,
+      visible: document.visibilityState === "visible",
+    });
+    slider.classList.toggle("is-paused", playback.isPaused || pointerPaused);
+    if (!toggleBtn) return;
+    toggleBtn.setAttribute("aria-pressed", String(playback.isPaused));
+    toggleBtn.setAttribute("aria-label", playback.label);
+    toggleBtn.querySelector("span").textContent = playback.isPaused ? "Play" : "Pause";
+  }
 
   function updateSliderVisuals(instant = false) {
     track.style.transition = instant
@@ -108,7 +125,12 @@ function initHeroBannerSlider() {
 
   function startTimer() {
     stopTimer();
-    if (document.visibilityState === "visible") {
+    const playback = getHeroPlaybackState({
+      reducedMotion,
+      userPaused: userPaused || pointerPaused,
+      visible: document.visibilityState === "visible",
+    });
+    if (playback.canAutoplay) {
       autoTimer = setInterval(() => {
         nextSlide(false);
       }, slideInterval);
@@ -127,6 +149,12 @@ function initHeroBannerSlider() {
     startTimer();
   }
 
+  function togglePlayback() {
+    userPaused = !userPaused;
+    updatePlaybackControl();
+    startTimer();
+  }
+
   // Button navigation (manual interaction resets the 7s countdown)
   prevBtn?.addEventListener("click", (e) => {
     e.preventDefault();
@@ -140,6 +168,8 @@ function initHeroBannerSlider() {
     nextSlide(true);
   });
 
+  toggleBtn?.addEventListener("click", togglePlayback);
+
   // Dots navigation
   dots.forEach((dot, idx) => {
     dot.addEventListener("click", (e) => {
@@ -151,11 +181,13 @@ function initHeroBannerSlider() {
 
   // Pause slider when hovered on desktop
   slider.addEventListener("mouseenter", () => {
-    slider.classList.add("is-paused");
+    pointerPaused = true;
+    updatePlaybackControl();
     stopTimer();
   });
   slider.addEventListener("mouseleave", () => {
-    slider.classList.remove("is-paused");
+    pointerPaused = false;
+    updatePlaybackControl();
     startTimer();
   });
 
@@ -224,6 +256,7 @@ function initHeroBannerSlider() {
     } else {
       startTimer();
     }
+    updatePlaybackControl();
   });
 
   // Expose global methods for testing/debugging
@@ -233,10 +266,12 @@ function initHeroBannerSlider() {
     prevSlide,
     startTimer,
     stopTimer,
+    togglePlayback,
   };
 
   // Start immediately
   updateSliderVisuals(true);
+  updatePlaybackControl();
   startTimer();
 }
 
