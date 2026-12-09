@@ -1442,3 +1442,33 @@
     padding: var(--s-3);
   }
 }
+
+/* Keep the static catalogue fallback available without adding a second grid. */
+.catalogue-directory {
+  padding-block: 0.85rem 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--text-2);
+  font-size: 0.875rem;
+}
+.catalogue-directory > summary,
+.catalogue-directory__categories summary {
+  width: fit-content;
+  min-height: 44px;
+  padding-block: 0.65rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+.catalogue-directory > summary {
+  font-weight: 650;
+}
+.catalogue-directory__categories {
+  padding-inline-start: 1rem;
+}
+.catalogue-directory__categories ul {
+  margin-block: 0.45rem 0.75rem;
+  padding-inline-start: 1.25rem;
+}
+.catalogue-directory__categories a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}

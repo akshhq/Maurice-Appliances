@@ -27,8 +27,8 @@
     />
 
     <!-- Core Styles -->
-    <link rel="stylesheet" href="assets/css/style.css?v=3.0" />
-    <link rel="stylesheet" href="assets/css/pages/products.css?v=3.0" />
+    <link rel="stylesheet" href="assets/css/style.css?v=3.7" />
+    <link rel="stylesheet" href="assets/css/pages/products.css?v=3.1" />
 
     <!-- Icons -->
     <link
@@ -58,8 +58,9 @@
         </a>
 
         <nav class="nav__links" aria-label="Primary">
+          <!-- Products Mega-Menu -->
           <div class="nav__item nav__item--mega">
-            <a href="products.html" class="nav__link" aria-current="page">
+            <a href="products.html" aria-current="page" class="nav__link">
               Products
               <svg
                 class="nav__caret"
@@ -77,8 +78,13 @@
                 />
               </svg>
             </a>
-            <div class="mega" role="menu">
+            <div
+              class="mega"
+              role="menu"
+              aria-label="Product Categories Mega Menu"
+            >
               <div class="mega__4col wrap">
+                <!-- Col 1: Heating Solutions -->
                 <div>
                   <p class="mega__col-head">
                     <svg
@@ -96,55 +102,35 @@
                     <a
                       href="products.html?cat=water-heaters"
                       class="mega__cat-item"
-                      ><span class="mega__cat-icon"
-                        ><svg
-                          viewBox="0 0 24 24"
-                          width="20"
-                          height="20"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="1.6"
-                        >
-                          <rect x="6" y="3" width="12" height="14" rx="6" />
-                          <circle cx="12" cy="10" r="2" /></svg
-                      ></span>
-                      <div class="mega__cat-info">
-                        <span class="mega__cat-title">Water Heaters</span
-                        ><span class="mega__cat-sub"
-                          >Instant to 50L Storage</span
-                        >
-                      </div></a
                     >
+                      <span class="mega__cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="6" y="2.75" width="12" height="16" rx="4"/><path d="M9 18.75v2.5m6-2.5v2.5M10 14.5h4"/><circle cx="12" cy="9" r="1.5"/></svg></span>
+                      <div class="mega__cat-info">
+                        <span class="mega__cat-title"
+                          >Water Heaters (Geysers)</span
+                        >
+                        <span class="mega__cat-sub"
+                          >Instant 1L to Storage 50L & Glassline</span
+                        >
+                      </div>
+                    </a>
                     <a
                       href="products.html?cat=room-heaters"
                       class="mega__cat-item"
-                      ><span class="mega__cat-icon"
-                        ><svg
-                          viewBox="0 0 24 24"
-                          width="20"
-                          height="20"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="1.6"
-                        >
-                          <path d="M7 3v6M12 3v6M17 3v6" />
-                          <rect
-                            x="4"
-                            y="11"
-                            width="16"
-                            height="10"
-                            rx="2"
-                          /></svg
-                      ></span>
-                      <div class="mega__cat-info">
-                        <span class="mega__cat-title">Room Heaters</span
-                        ><span class="mega__cat-sub"
-                          >Quartz, Carbon, Fan Blowers</span
-                        >
-                      </div></a
                     >
+                      <span class="mega__cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="8" width="18" height="11" rx="2"/><path d="M6 19v2m12-2v2M7 12h10M7 15h10M8 3c1 1 1 2 0 3m4-3c1 1 1 2 0 3m4-3c1 1 1 2 0 3"/></svg></span>
+                      <div class="mega__cat-info">
+                        <span class="mega__cat-title"
+                          >Room Heaters & Pillars</span
+                        >
+                        <span class="mega__cat-sub"
+                          >Quartz, Carbon, Fan Blowers, Gas Heaters</span
+                        >
+                      </div>
+                    </a>
                   </div>
                 </div>
+
+                <!-- Col 2: Kitchen & Cooking -->
                 <div>
                   <p class="mega__col-head">
                     <svg
@@ -154,6 +140,7 @@
                       stroke-width="2"
                     >
                       <rect x="3" y="6" width="18" height="12" rx="2" />
+                      <circle cx="8" cy="12" r="2" />
                     </svg>
                     Kitchen & Cooking
                   </p>
@@ -161,112 +148,65 @@
                     <a
                       href="products.html?cat=gas-stoves"
                       class="mega__cat-item"
-                      ><span class="mega__cat-icon"
-                        ><svg
-                          viewBox="0 0 24 24"
-                          width="20"
-                          height="20"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="1.6"
-                        >
-                          <rect x="3" y="6" width="18" height="12" rx="2" />
-                          <circle cx="8" cy="12" r="2" /></svg
-                      ></span>
-                      <div class="mega__cat-info">
-                        <span class="mega__cat-title">Gas Stoves</span
-                        ><span class="mega__cat-sub"
-                          >Toughened Glass 1–4 Burners</span
-                        >
-                      </div></a
                     >
-                    <a href="products.html?cat=induction" class="mega__cat-item"
-                      ><span class="mega__cat-icon"
-                        ><svg
-                          viewBox="0 0 24 24"
-                          width="20"
-                          height="20"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="1.6"
-                        >
-                          <rect
-                            x="3"
-                            y="4"
-                            width="18"
-                            height="16"
-                            rx="2"
-                          /></svg
-                      ></span>
+                      <span class="mega__cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2.75" y="6" width="18.5" height="12" rx="2"/><circle cx="8" cy="11" r="2.5"/><circle cx="16" cy="11" r="2.5"/><path d="M8 16h.01M16 16h.01M5 18v2m14-2v2"/></svg></span>
                       <div class="mega__cat-info">
-                        <span class="mega__cat-title">Induction Cooktops</span
-                        ><span class="mega__cat-sub"
+                        <span class="mega__cat-title">Gas Stoves</span>
+                        <span class="mega__cat-sub"
+                          >Stainless Steel & Toughened Glass 1–4 Burner</span
+                        >
+                      </div>
+                    </a>
+                    <a
+                      href="products.html?cat=induction"
+                      class="mega__cat-item"
+                    >
+                      <span class="mega__cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4.5" y="2.75" width="15" height="18.5" rx="2.25"/><circle cx="12" cy="10" r="4.1"/><circle cx="12" cy="10" r="2"/><path d="M8.5 17h2m3 0h2"/></svg></span>
+                      <div class="mega__cat-info">
+                        <span class="mega__cat-title"
+                          >Induction & Infrared Cooktops</span
+                        >
+                        <span class="mega__cat-sub"
                           >Induction and infrared cooktops</span
                         >
-                      </div></a
-                    >
-                    <a href="products.html?cat=chimneys" class="mega__cat-item"
-                      ><span class="mega__cat-icon"
-                        ><svg
-                          viewBox="0 0 24 24"
-                          width="20"
-                          height="20"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="1.6"
-                        >
-                          <path d="M4 20V10l8-5 8 5v10" /></svg
-                      ></span>
+                      </div>
+                    </a>
+                    <a href="products.html?cat=chimneys" class="mega__cat-item">
+                      <span class="mega__cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 3h6v7l5.5 5v4H3.5v-4L9 10V3Zm-5.5 12h17M7 19v2m10-2v2"/></svg></span>
                       <div class="mega__cat-info">
-                        <span class="mega__cat-title">Chimneys</span
-                        ><span class="mega__cat-sub"
-                          >Auto-clean & Motion Sensor</span
+                        <span class="mega__cat-title">Electric Chimneys</span>
+                        <span class="mega__cat-sub"
+                          >60 cm and 90 cm kitchen chimneys</span
                         >
-                      </div></a
-                    >
+                      </div>
+                    </a>
                     <a
                       href="products.html?cat=mixer-grinders"
                       class="mega__cat-item"
-                      ><span class="mega__cat-icon"
-                        ><svg
-                          viewBox="0 0 24 24"
-                          width="20"
-                          height="20"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="1.6"
-                        >
-                          <path d="M9 3h6l-1 5h-4z" /></svg
-                      ></span>
+                    >
+                      <span class="mega__cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7 4h9l-.75 8h-7.5L7 4Zm9 1.5h2a1.5 1.5 0 0 1 0 3h-2.25M9 2.5h5M7.75 12 5 19.5h14L15.25 12"/><circle cx="12" cy="16.25" r="1"/></svg></span>
                       <div class="mega__cat-info">
-                        <span class="mega__cat-title">Mixer Grinders</span
-                        ><span class="mega__cat-sub"
+                        <span class="mega__cat-title"
+                          >Mixer Grinders & JMG</span
+                        >
+                        <span class="mega__cat-sub"
                           >Two- and three-jar models</span
                         >
-                      </div></a
-                    >
-                    <a href="products.html?cat=madhani" class="mega__cat-item"
-                      ><span class="mega__cat-icon"
-                        ><svg
-                          viewBox="0 0 24 24"
-                          width="20"
-                          height="20"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="1.6"
-                        >
-                          <rect x="8" y="3" width="8" height="7" rx="1" />
-                          <path d="M12 10v9" /></svg
-                      ></span>
+                      </div>
+                    </a>
+                    <a href="products.html?cat=madhani" class="mega__cat-item">
+                      <span class="mega__cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="7" y="3" width="10" height="6" rx="1.5"/><path d="M10 3V1.75m4 0V3m-2 6v10m-4-8h8"/><ellipse cx="12" cy="18" rx="5" ry="2.2"/></svg></span>
                       <div class="mega__cat-info">
-                        <span class="mega__cat-title">Electric Madhani</span
-                        ><span class="mega__cat-sub"
+                        <span class="mega__cat-title">Electric Madhani</span>
+                        <span class="mega__cat-sub"
                           >Heavy duty motor with wooden chakla</span
                         >
-                      </div></a
-                    >
+                      </div>
+                    </a>
                   </div>
                 </div>
+
+                <!-- Col 3: Cooling & Utility -->
                 <div>
                   <p class="mega__col-head">
                     <svg
@@ -276,79 +216,45 @@
                       stroke-width="2"
                     >
                       <circle cx="12" cy="12" r="2" />
+                      <path d="M12 10c0-4 1-7 3-7s2 4-1 6" />
                     </svg>
                     Cooling & Utility
                   </p>
                   <div class="mega__list">
-                    <a href="products.html?cat=fans" class="mega__cat-item"
-                      ><span class="mega__cat-icon"
-                        ><svg
-                          viewBox="0 0 24 24"
-                          width="20"
-                          height="20"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="1.6"
-                        >
-                          <circle cx="12" cy="12" r="2" /></svg
-                      ></span>
+                    <a href="products.html?cat=fans" class="mega__cat-item">
+                      <span class="mega__cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="11" r="8.25"/><circle cx="12" cy="11" r="1.2"/><path d="M12 9.8c-2.6-2.7-.1-4.8 1.5-3.6 1 .8.6 2-1.5 3.6Zm1 1.9c3.4-1.3 4.7 1.5 3 2.5-1.2.7-2.2-.2-3-2.5Zm-2 .1c-.8 3.6-3.7 3.4-4 1.5-.2-1.2 1.2-1.8 4-1.5ZM12 19.25V22m-4 0h8"/></svg></span>
                       <div class="mega__cat-info">
-                        <span class="mega__cat-title">Fans & Exhaust</span
-                        ><span class="mega__cat-sub"
-                          >Table, Wall & Farratta</span
+                        <span class="mega__cat-title">Fans & Ventilation</span>
+                        <span class="mega__cat-sub"
+                          >Table, Wall, Pedestal & Industrial Farratta</span
                         >
-                      </div></a
-                    >
-                    <a href="products.html?cat=irons" class="mega__cat-item"
-                      ><span class="mega__cat-icon"
-                        ><svg
-                          viewBox="0 0 24 24"
-                          width="20"
-                          height="20"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="1.6"
-                        >
-                          <path d="M4 15c0-4 4-7 9-7h7l-2 7z" /></svg
-                      ></span>
+                      </div>
+                    </a>
+                    <a href="products.html?cat=irons" class="mega__cat-item">
+                      <span class="mega__cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 18h18v2H3zm1 0c3-5 5.1-7.5 9-7.5H19l1.5 7.5M9 11l1.8-4H17l1 3.5M11 15h2"/></svg></span>
                       <div class="mega__cat-info">
-                        <span class="mega__cat-title">Dry Irons</span
-                        ><span class="mega__cat-sub"
+                        <span class="mega__cat-title">Electric Dry Irons</span>
+                        <span class="mega__cat-sub"
                           >Dry irons, including heavy-weight models</span
                         >
-                      </div></a
-                    >
+                      </div>
+                    </a>
                     <a
                       href="products.html?cat=kitchen-appliances"
                       class="mega__cat-item"
-                      ><span class="mega__cat-icon"
-                        ><svg
-                          viewBox="0 0 24 24"
-                          width="20"
-                          height="20"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="1.6"
-                        >
-                          <rect
-                            x="5"
-                            y="4"
-                            width="14"
-                            height="16"
-                            rx="2"
-                          /></svg
-                      ></span>
-                      <div class="mega__cat-info">
-                        <span class="mega__cat-title">Kettles & Chakki</span
-                        ><span class="mega__cat-sub"
-                          >Air Fryers & Atta Chakki</span
-                        >
-                      </div></a
                     >
-                    <a href="products.html?cat=coolers-ac" class="mega__cat-item is-hidden" data-populated-category="coolers-ac">
-                      <span class="mega__cat-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="9" rx="2" /></svg>
-                      </span>
+                      <span class="mega__cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7.5 6.5h8l1.25 11H6.25l1.25-11ZM7.2 8.5 3 7l3.75 6M15.75 8h2.6a2.2 2.2 0 0 1 0 4.4h-2.1M9 4h5M5.5 20h12"/></svg></span>
+                      <div class="mega__cat-info">
+                        <span class="mega__cat-title"
+                          >Kettles, OTGs & Chakki</span
+                        >
+                        <span class="mega__cat-sub"
+                          >Kettles, OTGs and other kitchen appliances</span
+                        >
+                      </div>
+                    </a>
+                    <a href="products.html?cat=coolers-ac" class="mega__cat-item">
+                      <span class="mega__cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5.5" y="2.75" width="13" height="17.5" rx="2"/><path d="M8.5 8h7m-7 2.5h7m-7 2.5h7M9 17h6M9 20.25v1.5m6-1.5v1.5"/><circle cx="15" cy="5.5" r=".55"/></svg></span>
                       <div class="mega__cat-info">
                         <span class="mega__cat-title">Air Coolers</span>
                         <span class="mega__cat-sub">Explore the air cooler range</span>
@@ -356,19 +262,27 @@
                     </a>
                   </div>
                 </div>
+
+                <!-- Col 4: Dynamic Featured Promo Box -->
                 <div class="mega__promo-box">
-                  <div>
-                    <span class="mega__promo-badge">Featured Product</span>
-                    <h4 class="mega__promo-title">Lava Digital 25L</h4>
+                  <div class="mega__promo-media">
+                    <img class="mega__promo-image" src="assets/images/catalogue-verified/water-heaters-lava-digital-glass-line-25l.webp" width="227" height="183" alt="" loading="lazy" decoding="async" />
+                  </div>
+                  <div class="mega__promo-copy">
+                    <span class="mega__promo-badge">Featured Flagship</span>
+                    <h4 class="mega__promo-title">
+                      25 L Lava Digital Water Heater
+                    </h4>
                     <p class="mega__promo-desc">Explore the 25 L digital water heater and its model specifications.</p>
+                    <p class="mega__promo-price">₹10,990 MRP</p>
                   </div>
                   <div class="mega__promo-links">
                     <a
                       href="product.html?cat=water-heaters&amp;model=lava-digital-glass-line-25l-25-ltr-glass-lined-lava-digital"
                       class="btn btn--sm"
-                      >View Flagship &rarr;</a
+                      ><span>View Flagship Specs &rarr;</span></a
                     >
-                    <a href="products.html" style="margin-top: 4px"
+                    <a href="products.html" aria-current="page" style="margin-top: 4px"
                       >Browse the full catalogue &rarr;</a
                     >
                   </div>
@@ -377,76 +291,107 @@
             </div>
           </div>
 
+          <!-- Company Dropdown -->
           <div class="nav__item nav__item--drop">
-            <a href="company/about.html" class="nav__link"
-              >Company
-              <svg class="nav__caret" width="10" height="6" viewBox="0 0 10 6">
+            <a href="company/about.html" class="nav__link">
+              Company
+              <svg
+                class="nav__caret"
+                width="10"
+                height="6"
+                viewBox="0 0 10 6"
+                aria-hidden="true"
+              >
                 <path
                   d="M1 1l4 4 4-4"
                   stroke="currentColor"
                   stroke-width="1.5"
                   fill="none"
                   stroke-linecap="round"
-                /></svg
-            ></a>
+                />
+              </svg>
+            </a>
             <div class="drop" role="menu">
               <a href="company/about.html">About Maurice</a>
               <a href="company/journey.html">Our Journey</a>
-              <a href="company/manufacturing.html">Manufacturing Units</a>
+              <a href="company/manufacturing.html"
+                >Manufacturing & Quality Labs</a
+              >
               <a href="company/vision.html">Vision & Mission</a>
-              <a href="company/values.html">Core Values</a>
+              <a href="company/values.html">Core Brand Values</a>
             </div>
           </div>
 
+          <!-- Dealers Dropdown -->
           <div class="nav__item nav__item--drop">
-            <a href="dealers/dealers.html" class="nav__link"
-              >Dealers
-              <svg class="nav__caret" width="10" height="6" viewBox="0 0 10 6">
+            <a href="dealers/dealers.html" class="nav__link">
+              Dealers
+              <svg
+                class="nav__caret"
+                width="10"
+                height="6"
+                viewBox="0 0 10 6"
+                aria-hidden="true"
+              >
                 <path
                   d="M1 1l4 4 4-4"
                   stroke="currentColor"
                   stroke-width="1.5"
                   fill="none"
                   stroke-linecap="round"
-                /></svg
-            ></a>
+                />
+              </svg>
+            </a>
             <div class="drop" role="menu">
-              <a href="dealers/dealers.html">Dealer Locator</a>
-              <a href="dealers/become-dealer.html">Become a Dealer</a>
+              <a href="dealers/dealers.html"
+                >Dealer assistance</a
+              >
+              <a href="dealers/become-dealer.html"
+                >Become an Authorized Dealer</a
+              >
             </div>
           </div>
 
+          <!-- Support Dropdown -->
           <div class="nav__item nav__item--drop">
-            <a href="support/service.html" class="nav__link"
-              >Support
-              <svg class="nav__caret" width="10" height="6" viewBox="0 0 10 6">
+            <a href="support/service.html" class="nav__link">
+              Support
+              <svg
+                class="nav__caret"
+                width="10"
+                height="6"
+                viewBox="0 0 10 6"
+                aria-hidden="true"
+              >
                 <path
                   d="M1 1l4 4 4-4"
                   stroke="currentColor"
                   stroke-width="1.5"
                   fill="none"
                   stroke-linecap="round"
-                /></svg
-            ></a>
+                />
+              </svg>
+            </a>
             <div class="drop" role="menu">
-              <a href="support/service.html">After-Sales Service</a>
+              <a href="support/service.html">After-Sales Service Hub</a>
               <a href="support/warranty.html">Warranty Registration</a>
-              <a href="support/faq.html">FAQs</a>
-              <a href="support/downloads.html">Downloads</a>
+              <a href="support/faq.html">FAQs & Troubleshooting</a>
+              <a href="support/downloads.html">Catalogues & Downloads</a>
             </div>
           </div>
 
           <a href="contact/contact.html" class="nav__link">Contact</a>
         </nav>
 
+        <!-- Primary Action Buttons -->
         <div class="nav__actions">
           <a
             href="dealers/dealers.html"
             class="btn btn--sm btn--ghost nav__dealer-btn"
-            >Dealer assistance</a
+            ><span>Find a dealer</span></a
           >
-          <a href="dealers/become-dealer.html" class="btn btn--sm nav__bulk-btn"
-            >Become a Dealer / Bulk Inquiry</a
+          <a href="dealers/become-dealer.html" class="nav__partner-link"
+            >Partner with Maurice</a
           >
           <button
             class="nav__burger"
@@ -467,39 +412,24 @@
         <p class="mobile__label">Products & Categories</p>
         <div class="mobile__cats">
           <a href="products.html?cat=water-heaters"
-            >Water Heaters <span>28</span></a
+            >Water Heaters <span>30</span></a
           >
-          <a href="products.html?cat=room-heaters"
-            >Room Heaters <span>20</span></a
-          >
-          <a href="products.html?cat=fans">Fans <span></span></a>
-          <a href="products.html?cat=gas-stoves">Gas Stoves <span></span></a>
-          <a href="products.html?cat=induction"
-            >Induction Cooktops <span>9</span></a
-          >
-          <a href="products.html?cat=chimneys">Chimneys <span></span></a>
+          <a href="products.html?cat=fans">Fans <span>15</span></a>
           <a href="products.html?cat=mixer-grinders"
             >Mixer Grinders <span>7</span></a
           >
           <a href="products.html?cat=kitchen-appliances"
-            >Kitchen Appliances <span>13</span></a
+            >Kitchen Appliances <span>14</span></a
           >
-          <a href="products.html?cat=madhani">Madhani <span></span></a>
-          <a href="products.html?cat=irons">Dry Irons <span></span></a>
-          <a href="products.html?cat=coolers-ac" class="is-hidden" data-populated-category="coolers-ac">Air Coolers <span></span></a>
         </div>
+
+            <a href="products.html" aria-current="page" class="mobile__all-products">Browse all products <span aria-hidden="true">&rarr;</span></a>
 
         <p class="mobile__label">Company & Network</p>
         <a class="mobile__link" href="company/about.html">About Maurice</a>
-        <a class="mobile__link" href="company/journey.html"
-          >Our Journey</a
+        <a class="mobile__link" href="dealers/dealers.html"
+          >Dealer assistance</a
         >
-        <a class="mobile__link" href="company/manufacturing.html"
-          >Manufacturing & Quality Labs</a
-        >
-        <a class="mobile__link" href="company/vision.html">Vision & Mission</a>
-        <a class="mobile__link" href="company/values.html">Core Brand Values</a>
-        <a class="mobile__link" href="dealers/dealers.html">Find a Dealer</a>
         <a class="mobile__link" href="dealers/become-dealer.html"
           >Apply for Dealership</a
         >
@@ -512,11 +442,10 @@
         <a class="mobile__link" href="support/downloads.html"
           >Download Catalogue (PDF)</a
         >
-        <a class="mobile__link" href="support/faq.html">FAQs</a>
         <a class="mobile__link" href="contact/contact.html">Contact Us</a>
 
-        <a href="dealers/become-dealer.html" class="btn mobile__cta"
-          >Become a Dealer</a
+        <a href="dealers/dealers.html" class="btn mobile__cta"
+          >Dealer assistance</a
         >
       </div>
     </div>
@@ -803,206 +732,211 @@
         </div>
       </section>
       <!-- BEGIN GENERATED CATALOGUE DIRECTORY -->
-      <section class="wrap section" aria-labelledby="catalogue-directory-title">
-        <h2 id="catalogue-directory-title">Browse appliances by category</h2>
-        <p>Find a Maurice model and open its specifications, listed MRP and enquiry options.</p>
-        <details>
-          <summary>Room Heaters (20 models)</summary>
-          <p><a href="products.html?cat=room-heaters">View all Room Heaters</a></p>
-          <ul>
-            <li><a href="product.html?cat=room-heaters&amp;model=mh-101-mh-101-heat-convector-1000w">MH-101 Two-Rod Quartz Heater 800 W</a></li>
-            <li><a href="product.html?cat=room-heaters&amp;model=mh-101-plus-mh-101-plus-metal-body-heat-convector-2000w">MH-101 Plus Metal Body Two-Rod Heater 800 W</a></li>
-            <li><a href="product.html?cat=room-heaters&amp;model=mh-102-mh-102-twin-turbo-heat-convector-2000w">MH-102 Heat Blower 2000 W</a></li>
-            <li><a href="product.html?cat=room-heaters&amp;model=mh-105-gas-room-heater-mh-105-ceramic-plaque">MH-105 Gas Heater</a></li>
-            <li><a href="product.html?cat=room-heaters&amp;model=prunto-prunto-fan-heater-2000w">Prunto Fan Heater 2000 W</a></li>
-            <li><a href="product.html?cat=room-heaters&amp;model=supro-supro-fan-heater-2000w">Supro Fan Heater 2000 W</a></li>
-            <li><a href="product.html?cat=room-heaters&amp;model=supro-plus-supro-plus-fan-heater-2000w">Supro Plus Fan Heater 2000 W</a></li>
-            <li><a href="product.html?cat=room-heaters&amp;model=mx-10-mx-10-fan-heater-with-thermostat-2000w">MX-10 Fan Heater 2000 W</a></li>
-            <li><a href="product.html?cat=room-heaters&amp;model=flashy-sr-flashy-sr-single-rod-room-heater-1000w">Flashy Single-Rod Room Heater 1000 W</a></li>
-            <li><a href="product.html?cat=room-heaters&amp;model=flashy-dr-flashy-dr-double-rod-room-heater-2000w">Flashy Double-Rod Room Heater 2000 W</a></li>
-            <li><a href="product.html?cat=room-heaters&amp;model=bobby-sr-bobby-sr-single-rod-reflector-heater-1000w">Bobby Single-Rod Room Heater 1000 W</a></li>
-            <li><a href="product.html?cat=room-heaters&amp;model=bobby-dr-bobby-dr-double-rod-reflector-heater-2000w">Bobby Double-Rod Room Heater 2000 W</a></li>
-            <li><a href="product.html?cat=room-heaters&amp;model=rado-rado-heat-pillar-1500w-quartz">Rado Quartz Heat Pillar 1500 W</a></li>
-            <li><a href="product.html?cat=room-heaters&amp;model=rado-plus-rado-plus-heat-pillar-1500w-carbon">Rado Plus Carbon Heat Pillar 1500 W</a></li>
-            <li><a href="product.html?cat=room-heaters&amp;model=crystal-crystal-heat-pillar-1500w-quartz">Crystal Quartz Heat Pillar 1500 W</a></li>
-            <li><a href="product.html?cat=room-heaters&amp;model=crystal-plus-crystal-plus-heat-pillar-1500w-carbon">Crystal Plus Carbon Heat Pillar 1500 W</a></li>
-            <li><a href="product.html?cat=room-heaters&amp;model=mini-carbon-mini-carbon-single-rod-pillar-750w">Mini Carbon Single-Rod Heat Pillar 750 W</a></li>
-            <li><a href="product.html?cat=room-heaters&amp;model=mini-quartz-mini-quartz-single-rod-pillar-750w">Mini Single-Rod Heat Pillar 750 W</a></li>
-            <li><a href="product.html?cat=room-heaters&amp;model=classic-classic-2-rod-room-heater-1000w">Classic Double-Rod Room Heater 2000 W</a></li>
-            <li><a href="product.html?cat=room-heaters&amp;model=gas-heater-single-gas-room-heater-single-burner-portable">MH-105 2-in-1 Gas and Electric Heater</a></li>
-          </ul>
+      <div class="wrap">
+        <details class="catalogue-directory">
+          <summary>Product directory</summary>
+          <div class="catalogue-directory__categories">
+            <details>
+              <summary>Room Heaters (20 models)</summary>
+              <p><a href="products.html?cat=room-heaters">View all Room Heaters</a></p>
+              <ul>
+                <li><a href="product.html?cat=room-heaters&amp;model=mh-101-mh-101-heat-convector-1000w">MH-101 Two-Rod Quartz Heater 800 W</a></li>
+                <li><a href="product.html?cat=room-heaters&amp;model=mh-101-plus-mh-101-plus-metal-body-heat-convector-2000w">MH-101 Plus Metal Body Two-Rod Heater 800 W</a></li>
+                <li><a href="product.html?cat=room-heaters&amp;model=mh-102-mh-102-twin-turbo-heat-convector-2000w">MH-102 Heat Blower 2000 W</a></li>
+                <li><a href="product.html?cat=room-heaters&amp;model=mh-105-gas-room-heater-mh-105-ceramic-plaque">MH-105 Gas Heater</a></li>
+                <li><a href="product.html?cat=room-heaters&amp;model=prunto-prunto-fan-heater-2000w">Prunto Fan Heater 2000 W</a></li>
+                <li><a href="product.html?cat=room-heaters&amp;model=supro-supro-fan-heater-2000w">Supro Fan Heater 2000 W</a></li>
+                <li><a href="product.html?cat=room-heaters&amp;model=supro-plus-supro-plus-fan-heater-2000w">Supro Plus Fan Heater 2000 W</a></li>
+                <li><a href="product.html?cat=room-heaters&amp;model=mx-10-mx-10-fan-heater-with-thermostat-2000w">MX-10 Fan Heater 2000 W</a></li>
+                <li><a href="product.html?cat=room-heaters&amp;model=flashy-sr-flashy-sr-single-rod-room-heater-1000w">Flashy Single-Rod Room Heater 1000 W</a></li>
+                <li><a href="product.html?cat=room-heaters&amp;model=flashy-dr-flashy-dr-double-rod-room-heater-2000w">Flashy Double-Rod Room Heater 2000 W</a></li>
+                <li><a href="product.html?cat=room-heaters&amp;model=bobby-sr-bobby-sr-single-rod-reflector-heater-1000w">Bobby Single-Rod Room Heater 1000 W</a></li>
+                <li><a href="product.html?cat=room-heaters&amp;model=bobby-dr-bobby-dr-double-rod-reflector-heater-2000w">Bobby Double-Rod Room Heater 2000 W</a></li>
+                <li><a href="product.html?cat=room-heaters&amp;model=rado-rado-heat-pillar-1500w-quartz">Rado Quartz Heat Pillar 1500 W</a></li>
+                <li><a href="product.html?cat=room-heaters&amp;model=rado-plus-rado-plus-heat-pillar-1500w-carbon">Rado Plus Carbon Heat Pillar 1500 W</a></li>
+                <li><a href="product.html?cat=room-heaters&amp;model=crystal-crystal-heat-pillar-1500w-quartz">Crystal Quartz Heat Pillar 1500 W</a></li>
+                <li><a href="product.html?cat=room-heaters&amp;model=crystal-plus-crystal-plus-heat-pillar-1500w-carbon">Crystal Plus Carbon Heat Pillar 1500 W</a></li>
+                <li><a href="product.html?cat=room-heaters&amp;model=mini-carbon-mini-carbon-single-rod-pillar-750w">Mini Carbon Single-Rod Heat Pillar 750 W</a></li>
+                <li><a href="product.html?cat=room-heaters&amp;model=mini-quartz-mini-quartz-single-rod-pillar-750w">Mini Single-Rod Heat Pillar 750 W</a></li>
+                <li><a href="product.html?cat=room-heaters&amp;model=classic-classic-2-rod-room-heater-1000w">Classic Double-Rod Room Heater 2000 W</a></li>
+                <li><a href="product.html?cat=room-heaters&amp;model=gas-heater-single-gas-room-heater-single-burner-portable">MH-105 2-in-1 Gas and Electric Heater</a></li>
+              </ul>
+            </details>
+            <details>
+              <summary>Water Heaters (30 models)</summary>
+              <p><a href="products.html?cat=water-heaters">View all Water Heaters</a></p>
+              <ul>
+                <li><a href="product.html?cat=water-heaters&amp;model=lotus-1l-instant-1-ltr-instant-abs-lotus">1 L ABS Lotus Instant Water Heater</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=lotus-3l-instant-3-ltr-instant-abs-lotus">3 L ABS Lotus Instant Water Heater</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=lotus-6l-instant-6-ltr-instant-abs-lotus">6 L ABS Lotus Instant Water Heater</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=optra-6l-6-ltr-storage-metal-optra">6 L Metal Optra Instant Water Heater</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=lotus-10l-10-ltr-storage-abs-lotus">10 L ABS Lotus Storage Water Heater</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=optra-10l-10-ltr-storage-metal-optra">10 L Metal Optra Storage Water Heater</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=optra-15l-15-ltr-storage-metal-optra">15 L Metal Optra Storage Water Heater</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=optra-25l-25-ltr-storage-metal-optra">25 L Metal Optra Storage Water Heater</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=lotus-15l-15-ltr-storage-abs-lotus">15 L ABS Lotus Storage Water Heater</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=lotus-25l-25-ltr-storage-abs-lotus">25 L ABS Lotus Storage Water Heater</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=lava-15l-15-ltr-abs-lava-with-temperature-meter">15 L ABS Lava Storage Water Heater with Temperature Meter</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=lava-25l-25-ltr-abs-lava-with-temperature-meter">25 L ABS Lava Storage Water Heater with Temperature Meter</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=optra-35l-35-ltr-storage-metal-optra">35 L Metal Optra Storage Water Heater</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=optra-50l-50-ltr-storage-metal-optra">50 L Metal Optra Storage Water Heater</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=lotus-glass-line-3l-3-ltr-glass-lined-lotus">3 L Glass-Lined Lotus Plus Water Heater</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=lotus-glass-line-6l-6-ltr-glass-lined-lotus">6 L Glass-Lined Lotus Plus Water Heater</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=lotus-glass-line-10l-10-ltr-glass-lined-lotus">10 L Glass-Lined Lotus Plus Water Heater</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=lotus-glass-line-15l-15-ltr-glass-lined-lotus">15 L Glass-Lined Lotus Plus Water Heater</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=lotus-glass-line-25l-25-ltr-glass-lined-lotus">25 L Glass-Lined Lotus Plus Water Heater</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=lotus-plus-glass-line-15l-15-ltr-glass-lined-lotus-plus">15 L Glass-Lined Lotus Plus Digital Water Heater</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=lotus-plus-glass-line-25l-25-ltr-glass-lined-lotus-plus">25 L Glass-Lined Lotus Plus Digital Water Heater</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=lava-digital-glass-line-25l-25-ltr-glass-lined-lava-digital">25 L Glass-Lined Lava Digital Water Heater</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=lava-standard-glass-line-25l-25-ltr-glass-lined-lava-standard">15 L Glass-Lined Lava Digital Water Heater</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=lotus-plus-glass-line-25l-hz-25-ltr-glass-lined-lotus-plus-horizontal">25 L Glass-Lined Lotus Plus Horizontal Water Heater</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=spark-immersion-rod-immersion-water-heater-rod-2000w">Spark Immersion Rod 2000 W</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=immersion-rod-regular-immersion-water-heater-regular-1500w">Volt Regular Immersion Rod 1500 W</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=immersion-rod-waterproof-immersion-water-heater-waterproof-1500w">Turbo Waterproof Immersion Rod 1500 W</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=immersion-rod-auto-cut-led-immersion-water-heater-waterproof-auto-cut-led-2000w">Blaze Waterproof Auto-Cut LED Immersion Rod 1500 W</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=thermo-thermo-copper-waterproof-immersion-rod-1500-w">Thermo Copper Waterproof Immersion Rod 1500 W</a></li>
+                <li><a href="product.html?cat=water-heaters&amp;model=spark-1500w-spark-immersion-rod-1500-w">Spark Immersion Rod 1500 W</a></li>
+              </ul>
+            </details>
+            <details>
+              <summary>Fans (15 models)</summary>
+              <p><a href="products.html?cat=fans">View all Fans</a></p>
+              <ul>
+                <li><a href="product.html?cat=fans&amp;model=mentor-air-150-mentor-air-150-mm-automatic-shutter-fan-25w">Mentor Air 150 mm Ventilation Fan</a></li>
+                <li><a href="product.html?cat=fans&amp;model=mentor-air-200-mentor-air-200-mm-automatic-shutter-fan-30w">Mentor Air 200 mm Ventilation Fan</a></li>
+                <li><a href="product.html?cat=fans&amp;model=mentor-air-250-mentor-air-250-mm-automatic-shutter-fan-35w">Mentor Air 250 mm Ventilation Fan</a></li>
+                <li><a href="product.html?cat=fans&amp;model=axel-mentor-air-excel-mentor-air-150-mm-ventilation-fan-25w">Axel Mentor Air 150 mm Ventilation Fan</a></li>
+                <li><a href="product.html?cat=fans&amp;model=ceta-mentor-air-cata-mentor-air-150-mm-bathroom-ventilation-fan-25w">Ceta Mentor Air 150 mm Ventilation Fan</a></li>
+                <li><a href="product.html?cat=fans&amp;model=exhaust-fan-6-heavy-duty-metal-exhaust-fan-6-inch-150-mm-40w">6-Inch Exhaust Fan</a></li>
+                <li><a href="product.html?cat=fans&amp;model=exhaust-fan-9-heavy-duty-metal-exhaust-fan-9-inch-225-mm-55w">9-Inch Exhaust Fan</a></li>
+                <li><a href="product.html?cat=fans&amp;model=exhaust-fan-12-heavy-duty-metal-exhaust-fan-12-inch-300-mm-75w">12-Inch Exhaust Fan</a></li>
+                <li><a href="product.html?cat=fans&amp;model=scorpio-scorpio-400-mm-super-high-speed-table-fan-125w">Scorpio 400 mm Table Fan</a></li>
+                <li><a href="product.html?cat=fans&amp;model=moon-moon-400-mm-table-fan-60w">Moon 300 mm All-Purpose Fan</a></li>
+                <li><a href="product.html?cat=fans&amp;model=star-star-400-mm-high-speed-table-fan-70w">Star 300 mm Oscillating All-Purpose Fan</a></li>
+                <li><a href="product.html?cat=fans&amp;model=zen-plus-zen-plus-400-mm-wall-fan-80w">Zen Plus 400 mm Wall Fan</a></li>
+                <li><a href="product.html?cat=fans&amp;model=activa-activa-400-mm-telescopic-pedestal-fan-100w">Activa 400 mm Pedestal Fan</a></li>
+                <li><a href="product.html?cat=fans&amp;model=farratta-faratta-industrial-air-wing-fan-500-mm-160w">Farratta 600 mm Fan A.W.</a></li>
+                <li><a href="product.html?cat=fans&amp;model=farratta-grey-faratta-industrial-cross-wing-fan-500-mm-160w">Farratta Grey 600 mm Fan C.W.</a></li>
+              </ul>
+            </details>
+            <details>
+              <summary>Mixer Grinders (7 models)</summary>
+              <p><a href="products.html?cat=mixer-grinders">View all Mixer Grinders</a></p>
+              <ul>
+                <li><a href="product.html?cat=mixer-grinders&amp;model=unique-mixer-grinder-unique-deluxe-2-jar-500-watts">Unique 2-Jar Mixer Grinder 500 W</a></li>
+                <li><a href="product.html?cat=mixer-grinders&amp;model=star-mixer-grinder-star-2-jar-600-watts">Star 2-Jar Mixer Grinder 500 W</a></li>
+                <li><a href="product.html?cat=mixer-grinders&amp;model=perfect-mixer-grinder-perfect-3-jar-600-watts">Perfect 3-Jar Mixer Grinder 600 W</a></li>
+                <li><a href="product.html?cat=mixer-grinders&amp;model=star-dx-mixer-grinder-star-dx-3-jar-750-watts">Star DX 3-Jar Mixer Grinder 600 W</a></li>
+                <li><a href="product.html?cat=mixer-grinders&amp;model=figo-mixer-grinder-figo-2-jar-500-watts">Figo 2-Jar Mixer Grinder 500 W</a></li>
+                <li><a href="product.html?cat=mixer-grinders&amp;model=figo-dx-mixer-grinder-figo-deluxe-3-jar-600-watts">Figo 3-Jar Mixer Grinder 600 W</a></li>
+                <li><a href="product.html?cat=mixer-grinders&amp;model=samphire-juicer-mixer-grinder-samphire-500-watts">Samphire 2-Jar Juicer Mixer Grinder 500 W</a></li>
+              </ul>
+            </details>
+            <details>
+              <summary>Gas Stoves (11 models)</summary>
+              <p><a href="products.html?cat=gas-stoves">View all Gas Stoves</a></p>
+              <ul>
+                <li><a href="product.html?cat=gas-stoves&amp;model=popular-popular-stainless-steel-gas-stove-2-burner">Popular Stainless Steel Gas Stove 2 Burner</a></li>
+                <li><a href="product.html?cat=gas-stoves&amp;model=popular-plus-popular-plus-stainless-steel-gas-stove-2-burner">Popular Plus Stainless Steel Gas Stove 2 Burner</a></li>
+                <li><a href="product.html?cat=gas-stoves&amp;model=popular-single-popular-stainless-steel-gas-stove-1-burner">Popular Mini Stainless Steel Gas Stove 1 Burner</a></li>
+                <li><a href="product.html?cat=gas-stoves&amp;model=granite-ss-single-granite-mirror-stainless-steel-gas-stove-1-burner">Granite Round Stainless Steel Gas Stove 1 Burner</a></li>
+                <li><a href="product.html?cat=gas-stoves&amp;model=granite-ss-dual-granite-mirror-stainless-steel-gas-stove-2-burner">Granite Round Stainless Steel Gas Stove 2 Burner</a></li>
+                <li><a href="product.html?cat=gas-stoves&amp;model=granite-2-br-granite-toughened-glass-gas-stove-2-burner">Granite Toughened Glass Gas Stove 2 Burner</a></li>
+                <li><a href="product.html?cat=gas-stoves&amp;model=granite-3-br-granite-toughened-glass-gas-stove-3-burner">Granite Toughened Glass Gas Stove 3 Burner</a></li>
+                <li><a href="product.html?cat=gas-stoves&amp;model=granite-4-br-granite-toughened-glass-gas-stove-4-burner">Granite Toughened Glass Gas Stove 4 Burner</a></li>
+                <li><a href="product.html?cat=gas-stoves&amp;model=granite-2-br-auto-granite-toughened-glass-gas-stove-2-burner-auto-ignition">Granite Toughened Glass Gas Stove 2 Burner Auto Ignition</a></li>
+                <li><a href="product.html?cat=gas-stoves&amp;model=granite-3-br-auto-granite-toughened-glass-gas-stove-3-burner-auto-ignition">Granite Toughened Glass Gas Stove 3 Burner Auto Ignition</a></li>
+                <li><a href="product.html?cat=gas-stoves&amp;model=granite-4-br-auto-granite-toughened-glass-gas-stove-4-burner-auto-ignition">Granite Toughened Glass Gas Stove 4 Burner Auto Ignition</a></li>
+              </ul>
+            </details>
+            <details>
+              <summary>Induction &amp; Infrared (9 models)</summary>
+              <p><a href="products.html?cat=induction">View all Induction &amp; Infrared</a></p>
+              <ul>
+                <li><a href="product.html?cat=induction&amp;model=mic-02-mi-102-push-button-induction-cooktop-2000w">MIC-02 Push-Button Induction Cooktop 2000 W</a></li>
+                <li><a href="product.html?cat=induction&amp;model=mic-01-mi-101-push-button-induction-cooktop-2000w">MIC-01 Push-Button Induction Cooktop 2000 W</a></li>
+                <li><a href="product.html?cat=induction&amp;model=mic-21-mi-21-touch-control-induction-cooktop-2000w">MIC-21 Touch Induction Cooktop 2000 W</a></li>
+                <li><a href="product.html?cat=induction&amp;model=mic-31-mi-31-touch-control-heavy-duty-induction-2000w">MIC-31 Touch Induction Cooktop 2000 W</a></li>
+                <li><a href="product.html?cat=induction&amp;model=flare-infrared-flare-infrared-cooktop-2000w-all-cookware">Flare Infrared Cooktop 2000 W</a></li>
+                <li><a href="product.html?cat=induction&amp;model=steelo-infrared-steelo-stainless-steel-infrared-cooker-2000w">Steelo Infrared Cooktop 2000 W</a></li>
+                <li><a href="product.html?cat=induction&amp;model=steelo-deluxe-infrared-steelo-deluxe-stainless-steel-infrared-cooker-2000w">Steelo Deluxe Infrared Cooktop 2000 W</a></li>
+                <li><a href="product.html?cat=induction&amp;model=mini-mic-101-mini-induction-cooktop-compact-1000w">Mini MIC-101 Induction Cooktop 1000 W</a></li>
+                <li><a href="product.html?cat=induction&amp;model=commercial-heavy-duty-commercial-heavy-duty-induction-cooker-5000w">Commercial Induction Cooktop 5000 W</a></li>
+              </ul>
+            </details>
+            <details>
+              <summary>Irons (4 models)</summary>
+              <p><a href="products.html?cat=irons">View all Irons</a></p>
+              <ul>
+                <li><a href="product.html?cat=irons&amp;model=supreme-dry-iron-supreme-750-watts">Supreme Dry Iron 750 W</a></li>
+                <li><a href="product.html?cat=irons&amp;model=premium-dry-iron-premium-750-watts">Premium Dry Iron 750 W</a></li>
+                <li><a href="product.html?cat=irons&amp;model=icon-icon-heavy-weight-dry-iron-750-watts">Icon Heavy Weight Iron 1200 W</a></li>
+                <li><a href="product.html?cat=irons&amp;model=steelo-steelo-heavy-duty-dry-iron-1000-watts">Steelco Dry Iron 1000 W</a></li>
+              </ul>
+            </details>
+            <details>
+              <summary>Chimneys (5 models)</summary>
+              <p><a href="products.html?cat=chimneys">View all Chimneys</a></p>
+              <ul>
+                <li><a href="product.html?cat=chimneys&amp;model=innova-60-ac-innova-60-cm-thermal-auto-clean-chimney-1250-mh">Innova 60 cm Auto-Clean Chimney 1250 m³/h</a></li>
+                <li><a href="product.html?cat=chimneys&amp;model=scorpio-60-ac-scorpio-60-cm-auto-clean-chimney-1100-mh">Scorpio 60 cm Auto-Clean Chimney 1100 m³/h</a></li>
+                <li><a href="product.html?cat=chimneys&amp;model=innova-90-ac-innova-90-cm-thermal-auto-clean-chimney-1250-mh">Innova 90 cm Auto-Clean Chimney 1250 m³/h</a></li>
+                <li><a href="product.html?cat=chimneys&amp;model=scorpio-90-ac-scorpio-90-cm-auto-clean-chimney-1100-mh">Scorpio 90 cm Motion-Sensor Chimney 1100 m³/h</a></li>
+                <li><a href="product.html?cat=chimneys&amp;model=fortuner-90-ac-fortuner-90-cm-foldable-hood-auto-clean-chimney-1350-mh">Fortuner 90 cm Foldable Auto-Clean Chimney 1250 m³/h</a></li>
+              </ul>
+            </details>
+            <details>
+              <summary>Kitchen Appliances (14 models)</summary>
+              <p><a href="products.html?cat=kitchen-appliances">View all Kitchen Appliances</a></p>
+              <ul>
+                <li><a href="product.html?cat=kitchen-appliances&amp;model=flash-kettle-15-flash-electric-kettle-15-l-1200w-stainless-steel">Flash Stainless Steel Electric Kettle 1.5 L 1200 W</a></li>
+                <li><a href="product.html?cat=kitchen-appliances&amp;model=flash-kettle-18-flash-electric-kettle-18-l-1200w-stainless-steel">Flash Stainless Steel Electric Kettle 1.8 L 1200 W</a></li>
+                <li><a href="product.html?cat=kitchen-appliances&amp;model=multipurpose-kettle-15-multipurpose-electric-kettle-15-l-1200w-with-3-in-1-accessories">Multipurpose Electric Kettle 1.5 L</a></li>
+                <li><a href="product.html?cat=kitchen-appliances&amp;model=unique-kettle-15-unique-double-wall-cool-touch-electric-kettle-15-l-1500w">Unique Electric Kettle 1.5 L</a></li>
+                <li><a href="product.html?cat=kitchen-appliances&amp;model=air-pro-32-digital-air-fryer-32-l-1000w-rapid-circulation">Air Pro 3.2 Digital Air Fryer 1000 W</a></li>
+                <li><a href="product.html?cat=kitchen-appliances&amp;model=breakfast-maker-3-in-1-multi-station-breakfast-maker-1200w">Breakfast Maker: Oven, Grill and Coffee Maker</a></li>
+                <li><a href="product.html?cat=kitchen-appliances&amp;model=otg-15-ltr-oven-toaster-griller-15-l-1200w-dual-quartz-elements">Oven Toaster Griller 15 L</a></li>
+                <li><a href="product.html?cat=kitchen-appliances&amp;model=otg-21-ltr-oven-toaster-griller-21-l-1400w-multi-bake-function">Oven Toaster Griller 25 L</a></li>
+                <li><a href="product.html?cat=kitchen-appliances&amp;model=atta-chakki-mac-01-atta-chakki-mac-01-1-hp-traditional-stone-grinding">Atta Chakki MAC-01 (Traditional Stone Grinding)</a></li>
+                <li><a href="product.html?cat=kitchen-appliances&amp;model=atta-chakki-mac-02-atta-chakki-mac-02-125-hp-multiple-grinding-options">Atta Chakki MAC-02</a></li>
+                <li><a href="product.html?cat=kitchen-appliances&amp;model=atta-chakki-mac-03-atta-chakki-mac-03-15-hp-with-masala-grinder-options">Atta Chakki MAC-03</a></li>
+                <li><a href="product.html?cat=kitchen-appliances&amp;model=unique-kettle-18-unique-electric-kettle-18-l">Unique Electric Kettle 1.8 L</a></li>
+                <li><a href="product.html?cat=kitchen-appliances&amp;model=coffee-maker-drip-coffee-maker-4-cup-600w-with-glass-carafe">Drip Coffee Maker</a></li>
+                <li><a href="product.html?cat=kitchen-appliances&amp;model=microwave-20l-solo-microwave-oven-20-l-700w-digital">20 L Solo Microwave Oven</a></li>
+              </ul>
+            </details>
+            <details>
+              <summary>Madhani &amp; Madhani Mini (6 models)</summary>
+              <p><a href="products.html?cat=madhani">View all Madhani &amp; Madhani Mini</a></p>
+              <ul>
+                <li><a href="product.html?cat=madhani&amp;model=madhani-alu-electric-madhani-125w-aluminium-winding">Electric Madhani 125 W Aluminium Double Bearing</a></li>
+                <li><a href="product.html?cat=madhani&amp;model=madhani-electric-madhani-125w-double-ball-bearing">Electric Madhani 170 W Copper Winding Double Bearing</a></li>
+                <li><a href="product.html?cat=madhani&amp;model=madhana-alu-electric-madhana-commercial-175w-aluminium">Electric Madhana 175 W Aluminium Double Bearing</a></li>
+                <li><a href="product.html?cat=madhani&amp;model=madhana-electric-madhana-commercial-175w-cast-base">Electric Madhana 200 W Copper Winding Double Bearing</a></li>
+                <li><a href="product.html?cat=madhani&amp;model=madhani-mini-75w-aw-electric-madhani-mini-75w-aluminium-winding">Mini Madhani 75 W (Wooden Plate)</a></li>
+                <li><a href="product.html?cat=madhani&amp;model=madhani-mini-75w-cw-electric-madhani-mini-75w-copper-winding">Mini Madhani 75 W (Stainless Steel Plate)</a></li>
+              </ul>
+            </details>
+            <details>
+              <summary>Air Coolers (11 models)</summary>
+              <p><a href="products.html?cat=coolers-ac">View all Air Coolers</a></p>
+              <ul>
+                <li><a href="product.html?cat=coolers-ac&amp;model=desire-55-desire-55-air-cooler-35-l">Desire 55 Air Cooler 35 L</a></li>
+                <li><a href="product.html?cat=coolers-ac&amp;model=desire-55-desire-55-air-cooler-55-l">Desire 55 Air Cooler 55 L</a></li>
+                <li><a href="product.html?cat=coolers-ac&amp;model=desire-80-desire-80-air-cooler-80-l">Desire 80 Air Cooler 80 L</a></li>
+                <li><a href="product.html?cat=coolers-ac&amp;model=sonet-force-sonet-force-air-cooler-125-l">Sonet Force Air Cooler 125 L</a></li>
+                <li><a href="product.html?cat=coolers-ac&amp;model=sonet-force-sonet-force-air-cooler-160-l">Sonet Force Air Cooler 160 L</a></li>
+                <li><a href="product.html?cat=coolers-ac&amp;model=vento-vento-air-cooler-90-l">Vento Air Cooler 90 L</a></li>
+                <li><a href="product.html?cat=coolers-ac&amp;model=fortune-fortune-air-cooler-90-l">Fortune Air Cooler 90 L</a></li>
+                <li><a href="product.html?cat=coolers-ac&amp;model=fortune-fortune-air-cooler-110-l">Fortune Air Cooler 110 L</a></li>
+                <li><a href="product.html?cat=coolers-ac&amp;model=commercial-bmw-1-commercial-bmw-1-air-cooler-120-l">Commercial BMW 1 Air Cooler 120 L</a></li>
+                <li><a href="product.html?cat=coolers-ac&amp;model=commercial-bmw-1-commercial-bmw-1-air-cooler-140-l">Commercial BMW 1 Air Cooler 140 L</a></li>
+                <li><a href="product.html?cat=coolers-ac&amp;model=commercial-bmw-2-commercial-bmw-2-air-cooler-200-l">Commercial BMW 2 Air Cooler 200 L</a></li>
+              </ul>
+            </details>
+          </div>
         </details>
-        <details>
-          <summary>Water Heaters (30 models)</summary>
-          <p><a href="products.html?cat=water-heaters">View all Water Heaters</a></p>
-          <ul>
-            <li><a href="product.html?cat=water-heaters&amp;model=lotus-1l-instant-1-ltr-instant-abs-lotus">1 L ABS Lotus Instant Water Heater</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=lotus-3l-instant-3-ltr-instant-abs-lotus">3 L ABS Lotus Instant Water Heater</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=lotus-6l-instant-6-ltr-instant-abs-lotus">6 L ABS Lotus Instant Water Heater</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=optra-6l-6-ltr-storage-metal-optra">6 L Metal Optra Instant Water Heater</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=lotus-10l-10-ltr-storage-abs-lotus">10 L ABS Lotus Storage Water Heater</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=optra-10l-10-ltr-storage-metal-optra">10 L Metal Optra Storage Water Heater</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=optra-15l-15-ltr-storage-metal-optra">15 L Metal Optra Storage Water Heater</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=optra-25l-25-ltr-storage-metal-optra">25 L Metal Optra Storage Water Heater</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=lotus-15l-15-ltr-storage-abs-lotus">15 L ABS Lotus Storage Water Heater</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=lotus-25l-25-ltr-storage-abs-lotus">25 L ABS Lotus Storage Water Heater</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=lava-15l-15-ltr-abs-lava-with-temperature-meter">15 L ABS Lava Storage Water Heater with Temperature Meter</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=lava-25l-25-ltr-abs-lava-with-temperature-meter">25 L ABS Lava Storage Water Heater with Temperature Meter</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=optra-35l-35-ltr-storage-metal-optra">35 L Metal Optra Storage Water Heater</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=optra-50l-50-ltr-storage-metal-optra">50 L Metal Optra Storage Water Heater</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=lotus-glass-line-3l-3-ltr-glass-lined-lotus">3 L Glass-Lined Lotus Plus Water Heater</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=lotus-glass-line-6l-6-ltr-glass-lined-lotus">6 L Glass-Lined Lotus Plus Water Heater</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=lotus-glass-line-10l-10-ltr-glass-lined-lotus">10 L Glass-Lined Lotus Plus Water Heater</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=lotus-glass-line-15l-15-ltr-glass-lined-lotus">15 L Glass-Lined Lotus Plus Water Heater</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=lotus-glass-line-25l-25-ltr-glass-lined-lotus">25 L Glass-Lined Lotus Plus Water Heater</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=lotus-plus-glass-line-15l-15-ltr-glass-lined-lotus-plus">15 L Glass-Lined Lotus Plus Digital Water Heater</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=lotus-plus-glass-line-25l-25-ltr-glass-lined-lotus-plus">25 L Glass-Lined Lotus Plus Digital Water Heater</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=lava-digital-glass-line-25l-25-ltr-glass-lined-lava-digital">25 L Glass-Lined Lava Digital Water Heater</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=lava-standard-glass-line-25l-25-ltr-glass-lined-lava-standard">15 L Glass-Lined Lava Digital Water Heater</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=lotus-plus-glass-line-25l-hz-25-ltr-glass-lined-lotus-plus-horizontal">25 L Glass-Lined Lotus Plus Horizontal Water Heater</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=spark-immersion-rod-immersion-water-heater-rod-2000w">Spark Immersion Rod 2000 W</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=immersion-rod-regular-immersion-water-heater-regular-1500w">Volt Regular Immersion Rod 1500 W</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=immersion-rod-waterproof-immersion-water-heater-waterproof-1500w">Turbo Waterproof Immersion Rod 1500 W</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=immersion-rod-auto-cut-led-immersion-water-heater-waterproof-auto-cut-led-2000w">Blaze Waterproof Auto-Cut LED Immersion Rod 1500 W</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=thermo-thermo-copper-waterproof-immersion-rod-1500-w">Thermo Copper Waterproof Immersion Rod 1500 W</a></li>
-            <li><a href="product.html?cat=water-heaters&amp;model=spark-1500w-spark-immersion-rod-1500-w">Spark Immersion Rod 1500 W</a></li>
-          </ul>
-        </details>
-        <details>
-          <summary>Fans (15 models)</summary>
-          <p><a href="products.html?cat=fans">View all Fans</a></p>
-          <ul>
-            <li><a href="product.html?cat=fans&amp;model=mentor-air-150-mentor-air-150-mm-automatic-shutter-fan-25w">Mentor Air 150 mm Ventilation Fan</a></li>
-            <li><a href="product.html?cat=fans&amp;model=mentor-air-200-mentor-air-200-mm-automatic-shutter-fan-30w">Mentor Air 200 mm Ventilation Fan</a></li>
-            <li><a href="product.html?cat=fans&amp;model=mentor-air-250-mentor-air-250-mm-automatic-shutter-fan-35w">Mentor Air 250 mm Ventilation Fan</a></li>
-            <li><a href="product.html?cat=fans&amp;model=axel-mentor-air-excel-mentor-air-150-mm-ventilation-fan-25w">Axel Mentor Air 150 mm Ventilation Fan</a></li>
-            <li><a href="product.html?cat=fans&amp;model=ceta-mentor-air-cata-mentor-air-150-mm-bathroom-ventilation-fan-25w">Ceta Mentor Air 150 mm Ventilation Fan</a></li>
-            <li><a href="product.html?cat=fans&amp;model=exhaust-fan-6-heavy-duty-metal-exhaust-fan-6-inch-150-mm-40w">6-Inch Exhaust Fan</a></li>
-            <li><a href="product.html?cat=fans&amp;model=exhaust-fan-9-heavy-duty-metal-exhaust-fan-9-inch-225-mm-55w">9-Inch Exhaust Fan</a></li>
-            <li><a href="product.html?cat=fans&amp;model=exhaust-fan-12-heavy-duty-metal-exhaust-fan-12-inch-300-mm-75w">12-Inch Exhaust Fan</a></li>
-            <li><a href="product.html?cat=fans&amp;model=scorpio-scorpio-400-mm-super-high-speed-table-fan-125w">Scorpio 400 mm Table Fan</a></li>
-            <li><a href="product.html?cat=fans&amp;model=moon-moon-400-mm-table-fan-60w">Moon 300 mm All-Purpose Fan</a></li>
-            <li><a href="product.html?cat=fans&amp;model=star-star-400-mm-high-speed-table-fan-70w">Star 300 mm Oscillating All-Purpose Fan</a></li>
-            <li><a href="product.html?cat=fans&amp;model=zen-plus-zen-plus-400-mm-wall-fan-80w">Zen Plus 400 mm Wall Fan</a></li>
-            <li><a href="product.html?cat=fans&amp;model=activa-activa-400-mm-telescopic-pedestal-fan-100w">Activa 400 mm Pedestal Fan</a></li>
-            <li><a href="product.html?cat=fans&amp;model=farratta-faratta-industrial-air-wing-fan-500-mm-160w">Farratta 600 mm Fan A.W.</a></li>
-            <li><a href="product.html?cat=fans&amp;model=farratta-grey-faratta-industrial-cross-wing-fan-500-mm-160w">Farratta Grey 600 mm Fan C.W.</a></li>
-          </ul>
-        </details>
-        <details>
-          <summary>Mixer Grinders (7 models)</summary>
-          <p><a href="products.html?cat=mixer-grinders">View all Mixer Grinders</a></p>
-          <ul>
-            <li><a href="product.html?cat=mixer-grinders&amp;model=unique-mixer-grinder-unique-deluxe-2-jar-500-watts">Unique 2-Jar Mixer Grinder 500 W</a></li>
-            <li><a href="product.html?cat=mixer-grinders&amp;model=star-mixer-grinder-star-2-jar-600-watts">Star 2-Jar Mixer Grinder 500 W</a></li>
-            <li><a href="product.html?cat=mixer-grinders&amp;model=perfect-mixer-grinder-perfect-3-jar-600-watts">Perfect 3-Jar Mixer Grinder 600 W</a></li>
-            <li><a href="product.html?cat=mixer-grinders&amp;model=star-dx-mixer-grinder-star-dx-3-jar-750-watts">Star DX 3-Jar Mixer Grinder 600 W</a></li>
-            <li><a href="product.html?cat=mixer-grinders&amp;model=figo-mixer-grinder-figo-2-jar-500-watts">Figo 2-Jar Mixer Grinder 500 W</a></li>
-            <li><a href="product.html?cat=mixer-grinders&amp;model=figo-dx-mixer-grinder-figo-deluxe-3-jar-600-watts">Figo 3-Jar Mixer Grinder 600 W</a></li>
-            <li><a href="product.html?cat=mixer-grinders&amp;model=samphire-juicer-mixer-grinder-samphire-500-watts">Samphire 2-Jar Juicer Mixer Grinder 500 W</a></li>
-          </ul>
-        </details>
-        <details>
-          <summary>Gas Stoves (11 models)</summary>
-          <p><a href="products.html?cat=gas-stoves">View all Gas Stoves</a></p>
-          <ul>
-            <li><a href="product.html?cat=gas-stoves&amp;model=popular-popular-stainless-steel-gas-stove-2-burner">Popular Stainless Steel Gas Stove 2 Burner</a></li>
-            <li><a href="product.html?cat=gas-stoves&amp;model=popular-plus-popular-plus-stainless-steel-gas-stove-2-burner">Popular Plus Stainless Steel Gas Stove 2 Burner</a></li>
-            <li><a href="product.html?cat=gas-stoves&amp;model=popular-single-popular-stainless-steel-gas-stove-1-burner">Popular Mini Stainless Steel Gas Stove 1 Burner</a></li>
-            <li><a href="product.html?cat=gas-stoves&amp;model=granite-ss-single-granite-mirror-stainless-steel-gas-stove-1-burner">Granite Round Stainless Steel Gas Stove 1 Burner</a></li>
-            <li><a href="product.html?cat=gas-stoves&amp;model=granite-ss-dual-granite-mirror-stainless-steel-gas-stove-2-burner">Granite Round Stainless Steel Gas Stove 2 Burner</a></li>
-            <li><a href="product.html?cat=gas-stoves&amp;model=granite-2-br-granite-toughened-glass-gas-stove-2-burner">Granite Toughened Glass Gas Stove 2 Burner</a></li>
-            <li><a href="product.html?cat=gas-stoves&amp;model=granite-3-br-granite-toughened-glass-gas-stove-3-burner">Granite Toughened Glass Gas Stove 3 Burner</a></li>
-            <li><a href="product.html?cat=gas-stoves&amp;model=granite-4-br-granite-toughened-glass-gas-stove-4-burner">Granite Toughened Glass Gas Stove 4 Burner</a></li>
-            <li><a href="product.html?cat=gas-stoves&amp;model=granite-2-br-auto-granite-toughened-glass-gas-stove-2-burner-auto-ignition">Granite Toughened Glass Gas Stove 2 Burner Auto Ignition</a></li>
-            <li><a href="product.html?cat=gas-stoves&amp;model=granite-3-br-auto-granite-toughened-glass-gas-stove-3-burner-auto-ignition">Granite Toughened Glass Gas Stove 3 Burner Auto Ignition</a></li>
-            <li><a href="product.html?cat=gas-stoves&amp;model=granite-4-br-auto-granite-toughened-glass-gas-stove-4-burner-auto-ignition">Granite Toughened Glass Gas Stove 4 Burner Auto Ignition</a></li>
-          </ul>
-        </details>
-        <details>
-          <summary>Induction &amp; Infrared (9 models)</summary>
-          <p><a href="products.html?cat=induction">View all Induction &amp; Infrared</a></p>
-          <ul>
-            <li><a href="product.html?cat=induction&amp;model=mic-02-mi-102-push-button-induction-cooktop-2000w">MIC-02 Push-Button Induction Cooktop 2000 W</a></li>
-            <li><a href="product.html?cat=induction&amp;model=mic-01-mi-101-push-button-induction-cooktop-2000w">MIC-01 Push-Button Induction Cooktop 2000 W</a></li>
-            <li><a href="product.html?cat=induction&amp;model=mic-21-mi-21-touch-control-induction-cooktop-2000w">MIC-21 Touch Induction Cooktop 2000 W</a></li>
-            <li><a href="product.html?cat=induction&amp;model=mic-31-mi-31-touch-control-heavy-duty-induction-2000w">MIC-31 Touch Induction Cooktop 2000 W</a></li>
-            <li><a href="product.html?cat=induction&amp;model=flare-infrared-flare-infrared-cooktop-2000w-all-cookware">Flare Infrared Cooktop 2000 W</a></li>
-            <li><a href="product.html?cat=induction&amp;model=steelo-infrared-steelo-stainless-steel-infrared-cooker-2000w">Steelo Infrared Cooktop 2000 W</a></li>
-            <li><a href="product.html?cat=induction&amp;model=steelo-deluxe-infrared-steelo-deluxe-stainless-steel-infrared-cooker-2000w">Steelo Deluxe Infrared Cooktop 2000 W</a></li>
-            <li><a href="product.html?cat=induction&amp;model=mini-mic-101-mini-induction-cooktop-compact-1000w">Mini MIC-101 Induction Cooktop 1000 W</a></li>
-            <li><a href="product.html?cat=induction&amp;model=commercial-heavy-duty-commercial-heavy-duty-induction-cooker-5000w">Commercial Induction Cooktop 5000 W</a></li>
-          </ul>
-        </details>
-        <details>
-          <summary>Irons (4 models)</summary>
-          <p><a href="products.html?cat=irons">View all Irons</a></p>
-          <ul>
-            <li><a href="product.html?cat=irons&amp;model=supreme-dry-iron-supreme-750-watts">Supreme Dry Iron 750 W</a></li>
-            <li><a href="product.html?cat=irons&amp;model=premium-dry-iron-premium-750-watts">Premium Dry Iron 750 W</a></li>
-            <li><a href="product.html?cat=irons&amp;model=icon-icon-heavy-weight-dry-iron-750-watts">Icon Heavy Weight Iron 1200 W</a></li>
-            <li><a href="product.html?cat=irons&amp;model=steelo-steelo-heavy-duty-dry-iron-1000-watts">Steelco Dry Iron 1000 W</a></li>
-          </ul>
-        </details>
-        <details>
-          <summary>Chimneys (5 models)</summary>
-          <p><a href="products.html?cat=chimneys">View all Chimneys</a></p>
-          <ul>
-            <li><a href="product.html?cat=chimneys&amp;model=innova-60-ac-innova-60-cm-thermal-auto-clean-chimney-1250-mh">Innova 60 cm Auto-Clean Chimney 1250 m³/h</a></li>
-            <li><a href="product.html?cat=chimneys&amp;model=scorpio-60-ac-scorpio-60-cm-auto-clean-chimney-1100-mh">Scorpio 60 cm Auto-Clean Chimney 1100 m³/h</a></li>
-            <li><a href="product.html?cat=chimneys&amp;model=innova-90-ac-innova-90-cm-thermal-auto-clean-chimney-1250-mh">Innova 90 cm Auto-Clean Chimney 1250 m³/h</a></li>
-            <li><a href="product.html?cat=chimneys&amp;model=scorpio-90-ac-scorpio-90-cm-auto-clean-chimney-1100-mh">Scorpio 90 cm Motion-Sensor Chimney 1100 m³/h</a></li>
-            <li><a href="product.html?cat=chimneys&amp;model=fortuner-90-ac-fortuner-90-cm-foldable-hood-auto-clean-chimney-1350-mh">Fortuner 90 cm Foldable Auto-Clean Chimney 1250 m³/h</a></li>
-          </ul>
-        </details>
-        <details>
-          <summary>Kitchen Appliances (12 models)</summary>
-          <p><a href="products.html?cat=kitchen-appliances">View all Kitchen Appliances</a></p>
-          <ul>
-            <li><a href="product.html?cat=kitchen-appliances&amp;model=flash-kettle-15-flash-electric-kettle-15-l-1200w-stainless-steel">Flash Stainless Steel Electric Kettle 1.5 L 1200 W</a></li>
-            <li><a href="product.html?cat=kitchen-appliances&amp;model=flash-kettle-18-flash-electric-kettle-18-l-1200w-stainless-steel">Flash Stainless Steel Electric Kettle 1.8 L 1200 W</a></li>
-            <li><a href="product.html?cat=kitchen-appliances&amp;model=multipurpose-kettle-15-multipurpose-electric-kettle-15-l-1200w-with-3-in-1-accessories">Multipurpose Electric Kettle 1.5 L</a></li>
-            <li><a href="product.html?cat=kitchen-appliances&amp;model=unique-kettle-15-unique-double-wall-cool-touch-electric-kettle-15-l-1500w">Unique Electric Kettle 1.5 L</a></li>
-            <li><a href="product.html?cat=kitchen-appliances&amp;model=air-pro-32-digital-air-fryer-32-l-1000w-rapid-circulation">Air Pro 3.2 Digital Air Fryer 1000 W</a></li>
-            <li><a href="product.html?cat=kitchen-appliances&amp;model=breakfast-maker-3-in-1-multi-station-breakfast-maker-1200w">Breakfast Maker: Oven, Grill and Coffee Maker</a></li>
-            <li><a href="product.html?cat=kitchen-appliances&amp;model=otg-15-ltr-oven-toaster-griller-15-l-1200w-dual-quartz-elements">Oven Toaster Griller 15 L</a></li>
-            <li><a href="product.html?cat=kitchen-appliances&amp;model=otg-21-ltr-oven-toaster-griller-21-l-1400w-multi-bake-function">Oven Toaster Griller 25 L</a></li>
-            <li><a href="product.html?cat=kitchen-appliances&amp;model=atta-chakki-mac-01-atta-chakki-mac-01-1-hp-traditional-stone-grinding">Atta Chakki MAC-01 (Traditional Stone Grinding)</a></li>
-            <li><a href="product.html?cat=kitchen-appliances&amp;model=atta-chakki-mac-02-atta-chakki-mac-02-125-hp-multiple-grinding-options">Atta Chakki MAC-02</a></li>
-            <li><a href="product.html?cat=kitchen-appliances&amp;model=atta-chakki-mac-03-atta-chakki-mac-03-15-hp-with-masala-grinder-options">Atta Chakki MAC-03</a></li>
-            <li><a href="product.html?cat=kitchen-appliances&amp;model=unique-kettle-18-unique-electric-kettle-18-l">Unique Electric Kettle 1.8 L</a></li>
-          </ul>
-        </details>
-        <details>
-          <summary>Madhani &amp; Madhani Mini (6 models)</summary>
-          <p><a href="products.html?cat=madhani">View all Madhani &amp; Madhani Mini</a></p>
-          <ul>
-            <li><a href="product.html?cat=madhani&amp;model=madhani-alu-electric-madhani-125w-aluminium-winding">Electric Madhani 125 W Aluminium Double Bearing</a></li>
-            <li><a href="product.html?cat=madhani&amp;model=madhani-electric-madhani-125w-double-ball-bearing">Electric Madhani 170 W Copper Winding Double Bearing</a></li>
-            <li><a href="product.html?cat=madhani&amp;model=madhana-alu-electric-madhana-commercial-175w-aluminium">Electric Madhana 175 W Aluminium Double Bearing</a></li>
-            <li><a href="product.html?cat=madhani&amp;model=madhana-electric-madhana-commercial-175w-cast-base">Electric Madhana 200 W Copper Winding Double Bearing</a></li>
-            <li><a href="product.html?cat=madhani&amp;model=madhani-mini-75w-aw-electric-madhani-mini-75w-aluminium-winding">Mini Madhani 75 W (Wooden Plate)</a></li>
-            <li><a href="product.html?cat=madhani&amp;model=madhani-mini-75w-cw-electric-madhani-mini-75w-copper-winding">Mini Madhani 75 W (Stainless Steel Plate)</a></li>
-          </ul>
-        </details>
-        <details>
-          <summary>Air Coolers (11 models)</summary>
-          <p><a href="products.html?cat=coolers-ac">View all Air Coolers</a></p>
-          <ul>
-            <li><a href="product.html?cat=coolers-ac&amp;model=desire-55-desire-55-air-cooler-35-l">Desire 55 Air Cooler 35 L</a></li>
-            <li><a href="product.html?cat=coolers-ac&amp;model=desire-55-desire-55-air-cooler-55-l">Desire 55 Air Cooler 55 L</a></li>
-            <li><a href="product.html?cat=coolers-ac&amp;model=desire-80-desire-80-air-cooler-80-l">Desire 80 Air Cooler 80 L</a></li>
-            <li><a href="product.html?cat=coolers-ac&amp;model=sonet-force-sonet-force-air-cooler-125-l">Sonet Force Air Cooler 125 L</a></li>
-            <li><a href="product.html?cat=coolers-ac&amp;model=sonet-force-sonet-force-air-cooler-160-l">Sonet Force Air Cooler 160 L</a></li>
-            <li><a href="product.html?cat=coolers-ac&amp;model=vento-vento-air-cooler-90-l">Vento Air Cooler 90 L</a></li>
-            <li><a href="product.html?cat=coolers-ac&amp;model=fortune-fortune-air-cooler-90-l">Fortune Air Cooler 90 L</a></li>
-            <li><a href="product.html?cat=coolers-ac&amp;model=fortune-fortune-air-cooler-110-l">Fortune Air Cooler 110 L</a></li>
-            <li><a href="product.html?cat=coolers-ac&amp;model=commercial-bmw-1-commercial-bmw-1-air-cooler-120-l">Commercial BMW 1 Air Cooler 120 L</a></li>
-            <li><a href="product.html?cat=coolers-ac&amp;model=commercial-bmw-1-commercial-bmw-1-air-cooler-140-l">Commercial BMW 1 Air Cooler 140 L</a></li>
-            <li><a href="product.html?cat=coolers-ac&amp;model=commercial-bmw-2-commercial-bmw-2-air-cooler-200-l">Commercial BMW 2 Air Cooler 200 L</a></li>
-          </ul>
-        </details>
-      </section>
+      </div>
       <!-- END GENERATED CATALOGUE DIRECTORY -->
     </main>
 
@@ -1141,7 +1075,7 @@
     </footer>
 
     <!-- Scripts -->
-    <script type="module" src="assets/js/app.js?v=3.0"></script>
+    <script type="module" src="assets/js/app.js?v=3.4"></script>
     <script type="module" src="assets/js/pages/products.js?v=3.3"></script>
   </body>
 </html>

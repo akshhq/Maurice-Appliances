@@ -2573,6 +2573,22 @@ export const RAW_PRODUCTS = {
       "sources": [
         "Product name with MRP.pdf, p. 9"
       ]
+    },
+    {
+      "model": "COFFEE MAKER",
+      "title": "Drip Coffee Maker",
+      "slug": "coffee-maker-drip-coffee-maker-4-cup-600w-with-glass-carafe",
+      "specs": [],
+      "mrp": null,
+      "image": "assets/images/catalogue-verified/kitchen-appliances-coffee-maker.webp"
+    },
+    {
+      "model": "MICROWAVE 20L",
+      "title": "20 L Solo Microwave Oven",
+      "slug": "microwave-20l-solo-microwave-oven-20-l-700w-digital",
+      "specs": [],
+      "mrp": null,
+      "image": "assets/images/catalogue-verified/kitchen-appliances-microwave-20l.webp"
     }
   ],
   "coolers-ac": [

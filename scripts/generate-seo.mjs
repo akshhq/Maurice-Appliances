@@ -37,19 +37,22 @@ const sitemap = [
 
 const lines = [
   "      <!-- BEGIN GENERATED CATALOGUE DIRECTORY -->",
-  '      <section class="wrap section" aria-labelledby="catalogue-directory-title">',
-  '        <h2 id="catalogue-directory-title">Browse appliances by category</h2>',
-  '        <p>Find a Maurice model and open its specifications, listed MRP and enquiry options.</p>',
+  '      <div class="wrap">',
+  '        <details class="catalogue-directory">',
+  '          <summary>Product directory</summary>',
+  '          <div class="catalogue-directory__categories">',
   ...categories.flatMap(({ id, name }) => [
-    "        <details>",
-    "          <summary>" + escape(name) + " (" + PRODUCTS_BY_CAT[id].length + " models)</summary>",
-    '          <p><a href="' + escape(categoryPath(id)) + '">View all ' + escape(name) + "</a></p>",
-    "          <ul>",
-    ...PRODUCTS_BY_CAT[id].map((p) => '            <li><a href="' + escape(productPath(p)) + '">' + escape(p.title) + "</a></li>"),
-    "          </ul>",
-    "        </details>",
+    "            <details>",
+    "              <summary>" + escape(name) + " (" + PRODUCTS_BY_CAT[id].length + " models)</summary>",
+    '              <p><a href="' + escape(categoryPath(id)) + '">View all ' + escape(name) + "</a></p>",
+    "              <ul>",
+    ...PRODUCTS_BY_CAT[id].map((p) => '                <li><a href="' + escape(productPath(p)) + '">' + escape(p.title) + "</a></li>"),
+    "              </ul>",
+    "            </details>",
   ]),
-  "      </section>",
+  "          </div>",
+  "        </details>",
+  "      </div>",
   "      <!-- END GENERATED CATALOGUE DIRECTORY -->",
 ];
 const productsFile = join(root, "products.html");

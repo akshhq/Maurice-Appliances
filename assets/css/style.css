@@ -1081,9 +1081,6 @@ em {
   .mega__4col {
     grid-template-columns: repeat(3, 1fr);
   }
-  .mega__promo-box {
-    display: none;
-  }
 }
 
 .mega__col-head {
@@ -1139,6 +1136,11 @@ em {
     background var(--dur-2) var(--ease),
     color var(--dur-2) var(--ease);
 }
+.mega__cat-icon svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+}
 .mega__cat-item:hover .mega__cat-icon {
   background: var(--red);
   color: #fff;
@@ -1168,6 +1170,37 @@ em {
   display: flex;
   flex-direction: column;
   gap: var(--s-4);
+}
+/* Preserve the source photo proportions inside a stable card frame. */
+.mega__promo-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  max-height: 148px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+}
+.mega__promo-image {
+  position: absolute;
+  inset: 8px;
+  display: block;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  object-fit: contain;
+  object-position: center;
+}
+.mega__promo-copy {
+  min-width: 0;
+}
+@media (max-width: 1280px) {
+  .mega .mega__promo-box {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr) minmax(132px, auto);
+    align-items: center;
+    padding: var(--s-3) var(--s-4);
+  }
 }
 .mega__promo-badge {
   display: inline-flex;
@@ -1399,6 +1432,25 @@ em {
 }
 .mobile__link:last-child {
   border-bottom: none;
+}
+
+.mega__promo-price {
+  color: var(--red);
+  font-weight: 700;
+  margin-bottom: var(--s-3);
+}
+
+.mobile__all-products {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: var(--s-3);
+  color: #9e1720;
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
 }
 
 .mobile__cta {
