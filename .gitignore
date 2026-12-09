@@ -2,12 +2,7 @@
 # Environment & Sensitive Credentials
 # ==============================================================================
 .env
-.env.local
-.env.development
-.env.test
-.env.production
-.env.*.local
-.env.backup
+.env.*
 *.env
 !.env.example
 
@@ -94,5 +89,9 @@ media/new_media
 
 /catalogue-verification.csv
 
-# Agent execution ledgers and review packages
-.superpowers/
+# Local editor settings, agent logs and captured review screenshots
+/.gemini/
+/.impeccable/
+/.superpowers/
+/playwright-report/
+/test-results/

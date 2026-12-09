@@ -1,0 +1,10 @@
+# Keep hosting archives limited to the site and server runtime.
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/.env.example export-ignore
+/README.md export-ignore
+/LICENSE export-ignore
+/docs export-ignore
+/scripts export-ignore
+/tests export-ignore
+/google-apps-script.js export-ignore

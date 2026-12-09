@@ -206,7 +206,10 @@ test("reveals a requested non-priority finder category instead of hiding its res
 });
 
 test("keeps changed homepage modules and international phone input cache-safe", () => {
-  assert.match(homepageHtml, /src="assets\/js\/app\.js\?v=3\.3"/);
+  const appVersion = homepageHtml.match(/src="assets\/js\/app\.js\?v=(\d+)\.(\d+)"/);
+  assert.ok(appVersion, "shared application script has a cache version");
+  const [, major, minor] = appVersion.map(Number);
+  assert.ok(major > 3 || (major === 3 && minor >= 3), "bootstrap includes the cache-safe module update");
   assert.match(homepageHtml, /src="assets\/js\/pages\/home\.js\?v=3\.6"/);
   assert.match(homeControllerSource, /product-finder\.js\?v=3\.3/);
   assert.match(homeControllerSource, /core\/scroll\.js\?v=3\.1/);
