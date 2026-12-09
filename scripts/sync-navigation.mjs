@@ -60,7 +60,7 @@ for (const folder of folders) {
       });
       body = body.replace(pattern, () => expected);
     }
-    body = body.replace(/(assets\/css\/style\.css\?v=)[\d.]+/, (_, prefix) => prefix + "3.7")
+    body = body.replace(/(assets\/css\/style\.css\?v=)[\d.]+/, (_, prefix) => prefix + "3.8")
       .replace(/(assets\/js\/app\.js\?v=)[\d.]+/, (_, prefix) => prefix + "3.4");
     if (body.replaceAll("\n", lineEnding) !== original) {
       if (checkOnly) issues.push(file);

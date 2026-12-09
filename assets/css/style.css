@@ -1255,38 +1255,59 @@ em {
   gap: var(--s-2);
   flex: none;
 }
-.nav__dealer-btn {
-  font-size: var(--fs-xs);
-  padding: 0.55em 1em;
+.nav-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.52rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 0.79rem;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
 }
-.nav__bulk-btn {
-  font-size: var(--fs-xs);
-  padding: 0.6em 1.2em;
-  font-weight: 600;
+.nav-action svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
 }
-.nav__partner-link {
-  color: var(--text-2);
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--line-strong);
-  text-underline-offset: 0.28em;
-  transition: color var(--dur-1) var(--ease), text-decoration-color var(--dur-1) var(--ease);
-}
-.nav__partner-link:hover {
+.nav-action--dealer {
+  border-color: #a4a8ae;
+  background: var(--surface);
   color: var(--ink);
-  text-decoration-color: var(--ink);
+}
+.nav-action--dealer:hover {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+.nav-action--partner {
+  border-color: #ac1921;
+  background: #ac1921;
+  color: #fff;
+}
+.nav-action--partner:hover {
+  border-color: #87131b;
+  background: #87131b;
+  color: #fff;
+}
+.nav-action:focus-visible {
+  outline: 2px solid #ac1921;
+  outline-offset: 3px;
+}
+.mobile__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-bottom: 1.25rem;
+}
+.mobile__actions .nav-action {
+  flex: 1 1 auto;
 }
 @media (max-width: 1024px) {
-  .nav__actions .nav__dealer-btn {
-    display: none !important;
-  }
-}
-@media (max-width: 1024px) {
-  .nav__actions .nav__bulk-btn,
-  .nav__actions .nav__partner-link {
-    display: none !important;
-  }
+  .nav__actions .nav-action { display: none; }
 }
 
 /* ============================================================

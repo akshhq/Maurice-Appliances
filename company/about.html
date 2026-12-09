@@ -24,7 +24,7 @@
     />
 
     <!-- Styles -->
-    <link rel="stylesheet" href="../assets/css/style.css?v=3.7" />
+    <link rel="stylesheet" href="../assets/css/style.css?v=3.8" />
     <link rel="stylesheet" href="../assets/css/pages/content.css?v=3.0" />
 
     <link
@@ -382,14 +382,8 @@
 
         <!-- Primary Action Buttons -->
         <div class="nav__actions">
-          <a
-            href="../dealers/dealers.html"
-            class="btn btn--sm btn--ghost nav__dealer-btn"
-            ><span>Find a dealer</span></a
-          >
-          <a href="../dealers/become-dealer.html" class="nav__partner-link"
-            >Partner with Maurice</a
-          >
+          <a class="nav-action nav-action--dealer" href="../dealers/dealers.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Find a dealer</span></a>
+          <a class="nav-action nav-action--partner" href="../dealers/become-dealer.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12a20 20 0 0 0 18 0m-9 1v2"/></svg><span>Partner with Maurice</span></a>
           <button
             class="nav__burger"
             id="burger"
@@ -406,6 +400,10 @@
     <!-- Mobile Drawer -->
     <div class="mobile" id="mobileMenu" aria-hidden="true">
       <div class="mobile__inner">
+        <div class="mobile__actions" aria-label="Dealer and partnership">
+          <a class="nav-action nav-action--dealer" href="../dealers/dealers.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Find a dealer</span></a>
+          <a class="nav-action nav-action--partner" href="../dealers/become-dealer.html"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M3 12a20 20 0 0 0 18 0m-9 1v2"/></svg><span>Partner with Maurice</span></a>
+        </div>
         <p class="mobile__label">Products & Categories</p>
         <div class="mobile__cats">
           <a href="../products.html?cat=water-heaters"
@@ -424,12 +422,6 @@
 
         <p class="mobile__label">Company & Network</p>
         <a class="mobile__link" href="../company/about.html" aria-current="page">About Maurice</a>
-        <a class="mobile__link" href="../dealers/dealers.html"
-          >Dealer assistance</a
-        >
-        <a class="mobile__link" href="../dealers/become-dealer.html"
-          >Apply for Dealership</a
-        >
         <a class="mobile__link" href="../support/warranty.html"
           >Warranty Registration</a
         >
@@ -441,9 +433,6 @@
         >
         <a class="mobile__link" href="../contact/contact.html">Contact Us</a>
 
-        <a href="../dealers/dealers.html" class="btn mobile__cta"
-          >Dealer assistance</a
-        >
       </div>
     </div>
 
