@@ -227,3 +227,21 @@ test("does not rebuild the selected finder specification merely to reveal more c
     /allCategoriesVisible = true;\s*renderCategoryButtons\(\);\s*updateCategory\(\);/,
   );
 });
+
+test("filters product page capacity/variant selector to the current model family only", async () => {
+  const { getModelVariants } = await import("../assets/js/core/catalog-utils.js");
+  const { PRODUCTS_BY_CAT } = await import("../assets/js/data/products.js");
+  const waterHeaters = PRODUCTS_BY_CAT["water-heaters"];
+  const optra15 = waterHeaters.find((p) => p.model === "OPTRA 15L");
+  assert.ok(optra15, "OPTRA 15L exists in water-heaters");
+
+  const variants = getModelVariants(optra15, waterHeaters).map((p) => p.model);
+  assert.deepEqual(variants, [
+    "OPTRA 6L",
+    "OPTRA 10L",
+    "OPTRA 15L",
+    "OPTRA 25L",
+    "OPTRA 35L",
+    "OPTRA 50L",
+  ]);
+});

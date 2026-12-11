@@ -216,3 +216,28 @@ export function showToast(message, type = "info") {
   toast.querySelector(".toast__close").addEventListener("click", remove);
   setTimeout(remove, 4500);
 }
+
+/* ---------------- Product Variant Family Grouping ---------------- */
+export function getModelFamilyKey(model = "") {
+  return String(model)
+    .toUpperCase()
+    .replace(/\bEXHAUST FAN\s*\d+["']?\b/g, "EXHAUST FAN")
+    .replace(/["']/g, "")
+    .replace(/-(?:60|90)\s*AC\b/g, "")
+    .replace(/\b\d+(?:\.\d+)?\s*(?:L|LTR|W|MM|CM|BR|JAR|JARS)\b/g, "")
+    .replace(/\b\d+\.\d+\b/g, "")
+    .replace(/\b(?:150|200|250|55|80)\b/g, "")
+    .replace(/\b(?:INSTANT|H\/Z|S\/R|D\/R|AUTO|SS|DUAL|SINGLE|PLUS|MINI|GREY|ALU\.?|WOOD|2 IN 1|MAC-\d+|BMW\s*\d+)\b/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export function getModelVariants(currentVariant, categoryProducts = []) {
+  if (!currentVariant || !Array.isArray(categoryProducts)) return [];
+  const familyKey = getModelFamilyKey(currentVariant.model);
+  if (!familyKey) return [currentVariant];
+  const matches = categoryProducts.filter(
+    (p) => getModelFamilyKey(p.model) === familyKey,
+  );
+  return matches.length ? matches : [currentVariant];
+}

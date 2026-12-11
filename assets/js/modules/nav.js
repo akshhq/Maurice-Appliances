@@ -190,4 +190,46 @@ export function initNav() {
     `;
     navActions.insertBefore(searchBtn, navActions.firstChild);
   }
+
+  // Mobile Bottom Quick-Nav Bar (4-tab thumb-zone navigation matching Mobile Redesign)
+  if (!document.getElementById("mobileTabBar") && !document.body.classList.contains("page-product")) {
+    const isSub = ["/company/", "/dealers/", "/support/", "/contact/", "/legal/", "/pages/"].some((p) =>
+      window.location.pathname.includes(p),
+    );
+    const prefix = isSub ? "../" : "";
+    const p = window.location.pathname.toLowerCase();
+    const activeTab =
+      p.includes("products.html") || p.includes("category.html") || p.includes("product.html")
+        ? "catalogue"
+        : p.includes("/dealers/")
+          ? "dealers"
+          : p.includes("/support/") || p.includes("/contact/")
+            ? "support"
+            : "home";
+
+    const bar = document.createElement("nav");
+    bar.id = "mobileTabBar";
+    bar.className = "mobile-tabbar";
+    bar.setAttribute("aria-label", "Mobile quick navigation");
+    bar.innerHTML = `
+      <a href="${prefix}index.html" class="mobile-tabbar__item ${activeTab === "home" ? "is-active" : ""}">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5Z"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="${prefix}products.html" class="mobile-tabbar__item ${activeTab === "catalogue" ? "is-active" : ""}">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        <span>Catalogue</span>
+      </a>
+      <a href="${prefix}dealers/dealers.html" class="mobile-tabbar__item ${activeTab === "dealers" ? "is-active" : ""}">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span>Dealers</span>
+      </a>
+      <a href="${prefix}support/service.html" class="mobile-tabbar__item ${activeTab === "support" ? "is-active" : ""}">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Support</span>
+      </a>
+    `;
+    document.body.appendChild(bar);
+    document.body.classList.add("has-mobile-tabbar");
+  }
 }

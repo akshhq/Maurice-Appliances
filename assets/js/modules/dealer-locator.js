@@ -35,7 +35,7 @@ export function initDealerLocator() {
         <div class="locator-field">
           <label for="dealerPincodeInput">Search by Pincode</label>
           <div class="locator-search-wrap">
-            <input type="text" id="dealerPincodeInput" class="locator-input" placeholder="e.g. 175125 or 110039" maxlength="6">
+            <input type="text" id="dealerPincodeInput" class="locator-input" inputmode="numeric" pattern="[0-9]*" placeholder="e.g. 175125 or 110039" maxlength="6">
             <button type="button" id="clearPincodeBtn" class="locator-clear-btn" aria-label="Clear pincode">&times;</button>
           </div>
         </div>
@@ -163,6 +163,16 @@ export function initDealerLocator() {
     updateDistricts();
     pinInput.value = "";
     renderDealers();
+  });
+
+  document.querySelectorAll(".mobile-dealers-pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      document.querySelectorAll(".mobile-dealers-pill").forEach((p) => p.classList.remove("is-active"));
+      pill.classList.add("is-active");
+      stateSelect.value = pill.dataset.dealerState || "";
+      updateDistricts();
+      renderDealers();
+    });
   });
 
   updateDistricts();

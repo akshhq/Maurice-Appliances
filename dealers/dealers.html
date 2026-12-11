@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
     />
     <link
       rel="stylesheet"
@@ -604,6 +604,59 @@
               Phone-based dealer assistance
             </p>
           </div>
+        </div>
+      </section>
+
+      <!-- Mobile-Only Screen 4 Hub (Hidden on Desktop > 768px) -->
+      <section class="mobile-dealers-hub" aria-label="Dealers and Support Quick Hub">
+        <div class="mobile-dealers-card">
+          <span class="mobile-dealers-card__eyebrow">AUTHORIZED NETWORK</span>
+          <h2 class="mobile-dealers-card__title">Find Maurice Near You</h2>
+          <div class="mobile-dealers-pills" role="group" aria-label="Filter by region">
+            <button type="button" class="mobile-dealers-pill is-active" data-dealer-state="Himachal Pradesh">Himachal</button>
+            <button type="button" class="mobile-dealers-pill" data-dealer-state="Punjab">Punjab</button>
+            <button type="button" class="mobile-dealers-pill" data-dealer-state="Delhi">Delhi NCR</button>
+            <button type="button" class="mobile-dealers-pill" data-dealer-state="">All India</button>
+          </div>
+          <a href="tel:+919816591699" class="mobile-dealers-call">Call +91 98165-91699</a>
+        </div>
+
+        <div class="mobile-support-list">
+          <a href="../support/service.html" class="mobile-support-row">
+            <div>
+              <strong>After-Sales Service Request</strong>
+              <span>Submit ticket in 3 steps</span>
+            </div>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="../support/warranty.html" class="mobile-support-row">
+            <div>
+              <strong>Warranty Registration</strong>
+              <span>Register model &amp; invoice</span>
+            </div>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="../support/downloads.html" class="mobile-support-row">
+            <div>
+              <strong>2026 Product Catalogue</strong>
+              <span>Catalogue PDF &amp; Brochures</span>
+            </div>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="become-dealer.html" class="mobile-support-row">
+            <div>
+              <strong>Become an Authorized Dealer</strong>
+              <span>Apply for dealership</span>
+            </div>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Interactive State / District / Pincode Dealer Locator -->
+      <section class="section" aria-label="Search Authorized Dealers">
+        <div class="wrap">
+          <div id="dealerLocatorApp"></div>
         </div>
       </section>
 

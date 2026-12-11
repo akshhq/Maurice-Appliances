@@ -13,6 +13,7 @@ import { initCompareDrawer } from "./modules/compare-drawer.js?v=3.0";
 import { initGlobalSearch } from "./modules/global-search.js?v=3.0";
 import { initFloatingWidgets } from "./modules/floating-widgets.js?v=3.0";
 import { initDocViewer } from "./modules/doc-viewer.js?v=3.0";
+import { initDealerLocator } from "./modules/dealer-locator.js?v=3.0";
 
 function boot() {
   const isSubfolder = [
@@ -33,6 +34,7 @@ function boot() {
   initGlobalSearch(basePath); // Instant Global Search Command Palette (CTRL+K)
   initFloatingWidgets(); // WhatsApp direct connect + Sticky back-to-top button
   initDocViewer(); // On-screen PDF & certificate viewer modal
+  initDealerLocator(); // Interactive State / District / Pincode dealer locator
 
   window.__mauriceReady = true;
   window.__mauriceBasePath = basePath;

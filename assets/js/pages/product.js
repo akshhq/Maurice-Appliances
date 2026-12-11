@@ -16,6 +16,7 @@ import {
   escapeHTML,
   renderProductVisual,
   renderProductCard,
+  getModelVariants,
 } from "../core/catalog-utils.js?v=3.0";
 import { initReveals } from "../core/scroll.js?v=3.0";
 import { breadcrumbSchema, canonicalURL, categoryPath, productPath, setPageSEO } from "../core/seo.js";
@@ -59,6 +60,10 @@ export function initProductDetailPage() {
     const adjacentVariants = (PRODUCTS_BY_CAT[currentVariant.cat] || [])
       .filter((p) => p.slug !== currentVariant.slug)
       .slice(0, 2);
+    const modelVariants = getModelVariants(
+      currentVariant,
+      PRODUCTS_BY_CAT[currentVariant.cat] || [],
+    );
 
     const mrp = currentVariant.mrp;
     const hasPrice = Number.isFinite(mrp) && mrp > 0;
@@ -176,14 +181,34 @@ export function initProductDetailPage() {
               </div>
             </div>
 
+            <!-- Mobile 2x2 Key Specs Summary (Screen 3 of Mobile Redesign) -->
+            <div class="pdp__mobile-specs" aria-label="Key Specifications">
+              <div class="pdp__mobile-spec-card">
+                <span class="pdp__mobile-spec-label">Capacity</span>
+                <span class="pdp__mobile-spec-val">${escapeHTML(currentVariant.capacity || "Standard")}</span>
+              </div>
+              <div class="pdp__mobile-spec-card">
+                <span class="pdp__mobile-spec-label">Power</span>
+                <span class="pdp__mobile-spec-val">${currentVariant.wattage ? escapeHTML(currentVariant.wattage + " W") : "—"}</span>
+              </div>
+              <div class="pdp__mobile-spec-card">
+                <span class="pdp__mobile-spec-label">Element / Build</span>
+                <span class="pdp__mobile-spec-val">${escapeHTML(currentVariant.elementType || category.name)}</span>
+              </div>
+              <div class="pdp__mobile-spec-card">
+                <span class="pdp__mobile-spec-label">Warranty</span>
+                <span class="pdp__mobile-spec-val">${escapeHTML(currentVariant.warranty || "Manufacturer")}</span>
+              </div>
+            </div>
+
             <!-- Capacity / Wattage Variant Selector -->
             ${
-              (PRODUCTS_BY_CAT[currentVariant.cat] || []).length > 1
+              modelVariants.length > 1
                 ? `
             <div class="pdp__variants">
               <p class="pdp__variants-label">Select Capacity / Variant:</p>
               <div class="pdp__variants-chips">
-                ${(PRODUCTS_BY_CAT[currentVariant.cat] || [])
+                ${modelVariants
                   .map(
                     (p) => `
                   <button type="button" class="variant-chip ${p.slug === currentVariant.slug ? "active" : ""}" data-slug="${p.slug}">
@@ -393,6 +418,14 @@ export function initProductDetailPage() {
       `
           : ""
       }
+
+      <!-- Mobile Sticky Action Dock (Screen 3 of Mobile Redesign) -->
+      <div class="pdp-mobile-dock" id="pdpMobileDock" role="region" aria-label="Quick product actions">
+        <a href="dealers/dealers.html" class="btn btn--ghost pdp-mobile-dock__dealer">Find Dealer</a>
+        <button type="button" class="btn pdp-mobile-dock__enquire open-inquiry-btn" data-model="${escapeHTML(currentVariant.model)} - ${escapeHTML(currentVariant.title)}" data-mrp="${hasPrice ? mrp : ''}">
+          <span>Enquire / Callback &rarr;</span>
+        </button>
+      </div>
     `;
 
     attachPDPListeners();

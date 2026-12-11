@@ -3992,3 +3992,402 @@ em {
     border-right: 1px solid var(--line);
   }
 }
+
+/* ============================================================
+   MOBILE UX REDESIGN (Ergonomics, Tab Bar, Dealer Locator)
+   ============================================================ */
+html,
+body {
+  overflow-x: clip;
+}
+
+.btn,
+.pchip,
+.nav__burger,
+.nav__search-btn,
+.mobile-tabbar__item {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active,
+.pchip:active,
+.mobile-tabbar__item:active {
+  transform: scale(0.98);
+}
+
+/* Mobile 4-Tab Bottom Navigation Bar */
+.mobile-tabbar {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .nav__actions .nav-action--dealer,
+  .nav__actions .nav-action--partner {
+    display: none;
+  }
+
+  .nav__bar {
+    min-height: 58px;
+    padding-inline: 16px;
+  }
+
+  body.has-mobile-tabbar {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobile-tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: calc(var(--z-nav, 100) + 10);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -4px 20px rgba(19, 20, 22, 0.06);
+  }
+
+  .mobile-tabbar__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 46px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text-3);
+    text-decoration: none;
+    border-radius: 10px;
+    transition: color 0.16s ease, transform 0.12s ease;
+  }
+
+  .mobile-tabbar__item.is-active {
+    color: var(--red);
+    font-weight: 700;
+  }
+
+  /* Prevent iOS Safari input auto-zoom & ensure >= 44px touch targets */
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+
+  .btn,
+  .pchip,
+  .nav__burger,
+  .nav__search-btn {
+    min-height: 44px;
+  }
+
+  .nav__burger,
+  .nav__search-btn {
+    min-width: 44px;
+  }
+
+  .category-rail__inner {
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .category-rail__inner a {
+    scroll-snap-align: start;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .drow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .drow__actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .drow__btn {
+    min-height: 44px;
+    justify-content: center;
+  }
+}
+
+/* Interactive Dealer Locator (#dealerLocatorApp) */
+.locator-box {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-xl);
+  padding: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
+  box-shadow: var(--sh-2);
+}
+
+.locator-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-4);
+  align-items: end;
+}
+
+.locator-field label {
+  display: block;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--text-2);
+  margin-bottom: 6px;
+}
+
+.locator-select,
+.locator-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+}
+
+.locator-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.locator-clear-btn {
+  position: absolute;
+  right: 6px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  color: var(--text-3);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.locator-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin: var(--s-5) 0 var(--s-4);
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.locator-count {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+}
+
+.locator-tag {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--red);
+  background: var(--red-light);
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+}
+
+.locator-results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--s-4);
+}
+
+.dealer-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-5);
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-lg);
+}
+
+.dealer-card--featured {
+  background: var(--surface);
+  border-color: rgba(217, 29, 37, 0.28);
+}
+
+.dealer-card__type {
+  font-size: var(--fs-cap);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-3);
+}
+
+.dealer-card__firm {
+  font-size: var(--fs-h4);
+  margin-top: 6px;
+  color: var(--ink);
+}
+
+.dealer-card__loc,
+.dealer-card__contact {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+  line-height: 1.5;
+}
+
+.dealer-card__phone {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.locator-empty {
+  text-align: center;
+  padding: var(--s-8) var(--s-4);
+  color: var(--text-2);
+}
+
+@media (max-width: 900px) {
+  .locator-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 540px) {
+  .locator-filters,
+  .locator-results-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile Screen 4: Dealers & Support Hub (Hidden on Desktop > 768px) */
+.mobile-dealers-hub {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .page-dealers .phero,
+  .page-dealers .dealer-notice-card {
+    display: none;
+  }
+
+  .mobile-dealers-hub {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 14px 16px 4px;
+  }
+
+  .mobile-dealers-card {
+    background: var(--ink);
+    color: #fff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: var(--sh-2);
+  }
+
+  .mobile-dealers-card__eyebrow {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--silver);
+    margin-bottom: 6px;
+  }
+
+  .mobile-dealers-card__title {
+    font-size: 1.5rem;
+    color: #fff;
+    margin-bottom: 14px;
+  }
+
+  .mobile-dealers-pills {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-bottom: 16px;
+  }
+
+  .mobile-dealers-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mobile-dealers-pill {
+    flex: none;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .mobile-dealers-pill.is-active {
+    border-color: var(--ember);
+    background: rgba(255, 106, 61, 0.14);
+    color: #fff;
+  }
+
+  .mobile-dealers-call {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    width: 100%;
+    border-radius: 12px;
+    background: var(--red);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+  }
+
+  .mobile-support-list {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .mobile-support-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+    color: var(--ink);
+    min-height: 58px;
+  }
+
+  .mobile-support-row:last-child {
+    border-bottom: 0;
+  }
+
+  .mobile-support-row strong {
+    display: block;
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .mobile-support-row span {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-3);
+  }
+}
