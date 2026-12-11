@@ -90,8 +90,15 @@ media/new_media
 /catalogue-verification.csv
 
 # Local editor settings, agent logs and captured review screenshots
+/.agents/
+/.claude/
 /.gemini/
 /.impeccable/
 /.superpowers/
+/.playwright-mcp/
 /playwright-report/
 /test-results/
+/screenshots/
+/coverage/
+.phpunit.result.cache
+*.orig
